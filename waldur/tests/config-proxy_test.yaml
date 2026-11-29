@@ -1,0 +1,18 @@
+suite: outbound proxy configuration tests
+templates:
+  - templates/config-override.yaml
+
+tests:
+  - it: leaves the remote Waldur proxy tunnel on checked addresses by default
+    asserts:
+      - notMatchRegex:
+          path: data["override.conf.py"]
+          pattern: "OUTBOUND_PROXY_CONNECT_BY_HOSTNAME"
+
+  - it: opens the proxy tunnel by hostname when asked
+    set:
+      proxy.connectByHostname: true
+    asserts:
+      - matchRegex:
+          path: data["override.conf.py"]
+          pattern: "WALDUR_CORE\\['OUTBOUND_PROXY_CONNECT_BY_HOSTNAME'\\] = True"

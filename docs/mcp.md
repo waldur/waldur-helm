@@ -119,9 +119,12 @@ and the OAuth endpoints stay open to everyone.
 
 ## Behind more than one proxy
 
-The throttle on new OAuth clients keys on an `X-Forwarded-For` entry, as the
-limit on failed passwords does. `waldur.trustedProxyCount` sets both; see
-[IP whitelisting](ip-whitelisting.md).
+The MCP server reads the client's address from `X-Forwarded-For`, as the API
+does. It checks a personal access token's allowed networks and organizations'
+access subnets against that address, and records it on each tool call. The
+throttle on new OAuth clients keys on the same entry, as the limit on failed
+passwords does. `waldur.trustedProxyCount` sets all of them, for the API and
+the MCP server alike; see [IP whitelisting](ip-whitelisting.md).
 
 ## Checking it
 

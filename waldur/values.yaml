@@ -258,6 +258,10 @@ proxy:
   httpsProxy: ""
   httpProxy: ""
   noProxy: ""
+  # Open the proxy tunnel for remote Waldur calls by hostname instead of by
+  # the checked IP address, for proxies that refuse CONNECT to IP addresses.
+  # Weaker: the proxy then resolves the name itself. See docs/proxy-setup.md.
+  connectByHostname: false
 
 # overrides hostAliases in the pods of the Waldur Deployments and CronJobs
 hostAliases: []

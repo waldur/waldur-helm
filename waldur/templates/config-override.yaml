@@ -515,6 +515,10 @@ data:
     WALDUR_CORE['SUBNET_BLACKLIST'] = {{ .Values.waldur.overrideSubnetBlacklist | toJson }}
     {{ end }}
 
+    {{ if .Values.proxy.connectByHostname }}
+    WALDUR_CORE['OUTBOUND_PROXY_CONNECT_BY_HOSTNAME'] = True
+    {{ end }}
+
     {{ if .Values.waldur.mastermindUrl }}
     WALDUR_CORE["MASTERMIND_URL"] = {{ .Values.waldur.mastermindUrl | quote }}
     {{ end }}

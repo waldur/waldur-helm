@@ -1029,7 +1029,8 @@ rabbitmq:
   # redirected; templates/config-rabbitmq-ipv6.yaml carries the full rationale.
   # Subchart values cannot be templated, so this wiring is unconditional -- it
   # is correct on IPv4-only, IPv6-only and dual-stack clusters alike, and the
-  # Erlang half no-ops at container start on a host without IPv6. Only a host
+  # Erlang half no-ops at container start unless the pod is IPv6-only (its own
+  # host name has no IPv4 address in /etc/hosts; see #22). Only a host
   # with IPv6 compiled out of the kernel would need config.extraConfiguration
   # below emptied.
   #

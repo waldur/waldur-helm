@@ -22,9 +22,18 @@
 
      This half is decided at container start, following the rule established in
      waldur/waldur-mastermind#278: rabbitmq-env.conf is sourced as shell by both
-     the broker and the CLI tools, so it can test for IPv6 the same way gunicorn
-     and the homeport entrypoint do, and add nothing on a host where IPv6 is
-     compiled out or disabled at boot.
+     the broker and the CLI tools, so it can test the pod's addressing and add
+     nothing where IPv6 is not what the node runs on.
+
+     It must stay off on IPv4-only and dual-stack pods, not just on hosts with
+     IPv6 compiled out. Since Erlang/OTP 28 (OTP-19555, erlang/otp#9543) the
+     startup lookup of the node's own host name honours the inetrc, so with
+     {inet6, true} an A-only name resolves to nothing and epmd aborts with the
+     same nxdomain as above. OTP 27 (rabbitmq 4.3) looked it up as IPv4 first
+     and happened to boot. So the env file applies the inet6 settings only when
+     the node's host name has no IPv4 address. Kubelet writes the pod FQDN into
+     /etc/hosts, so `getent -s files ahostsv4` answers before the headless
+     Service record exists, without DNS (waldur/waldur-helm#22).
 
   2. The Cowboy HTTP listeners -- the management API (15672) and web-STOMP
      (15674, which ingress-rmq-ws.yaml routes the realtime event stream to).
@@ -55,11 +64,20 @@ data:
     # rabbitmq-diagnostics), via RABBITMQ_CONF_ENV_FILE. Variables are set
     # without the RABBITMQ_ prefix here, which is the documented convention.
     #
-    # /proc/net/if_inet6 is absent exactly when IPv6 is compiled out or disabled
-    # at boot, where forcing inet6 resolution would stop the broker from
-    # starting at all.
-    if [ -e /proc/net/if_inet6 ]; then
+    # Force inet6 only on an IPv6-only node: IPv6 present (/proc/net/if_inet6 is
+    # absent when it is compiled out or disabled at boot) and no IPv4 address
+    # for the node's own host name. On an IPv4-only or dual-stack pod, Erlang/OTP
+    # 28+ resolves an A-only host name as inet6 to nxdomain and epmd aborts the
+    # boot. Kubelet writes the pod FQDN into /etc/hosts, so this answers before
+    # the headless Service record exists. Only /etc/hosts is consulted: in DNS,
+    # search-domain expansion could match a wildcard A record and turn inet6
+    # off on an IPv6-only pod.
+    rmq_host="${RABBITMQ_NODENAME:-}"
+    rmq_host="${rmq_host#*@}"
+    [ -n "$rmq_host" ] || rmq_host="$(hostname -f 2>/dev/null || hostname)"
+    if [ -e /proc/net/if_inet6 ] && ! getent -s files ahostsv4 -- "$rmq_host" >/dev/null 2>&1; then
         SERVER_ADDITIONAL_ERL_ARGS="${SERVER_ADDITIONAL_ERL_ARGS:-} -kernel inetrc '/etc/rabbitmq-ipv6/erl_inetrc' -proto_dist inet6_tcp"
         CTL_ERL_ARGS="${CTL_ERL_ARGS:-} -proto_dist inet6_tcp"
     fi
+    unset rmq_host
 {{- end }}

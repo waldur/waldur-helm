@@ -22,10 +22,20 @@ tests:
       - matchRegex:
           path: data["erl_inetrc"]
           pattern: '\{inet6, true\}\.'
-      # The guard is what keeps a host with IPv6 compiled out able to boot.
+      # The guard applies inet6 only on an IPv6-only node: a host with IPv6
+      # compiled out, and an IPv4-only or dual-stack pod (where Erlang/OTP 28+
+      # aborts the boot with epmd nxdomain), keep the IPv4 defaults (#22).
       - matchRegex:
           path: data["rabbitmq-env.conf"]
-          pattern: 'if \[ -e /proc/net/if_inet6 \]'
+          pattern: 'if \[ -e /proc/net/if_inet6 \] && ! getent -s files ahostsv4 -- "\$rmq_host"'
+      # The host is the node's own, from RABBITMQ_NODENAME, as the broker and
+      # every CLI call (probes included) see the same container env.
+      - matchRegex:
+          path: data["rabbitmq-env.conf"]
+          pattern: 'rmq_host="\$\{RABBITMQ_NODENAME:-\}"\n\s*rmq_host="\$\{rmq_host#\*@\}"'
+      - notMatchRegex:
+          path: data["rabbitmq-env.conf"]
+          pattern: 'if \[ -e /proc/net/if_inet6 \]; then'
       # The broker half: without the inetrc epmd aborts the boot with nxdomain.
       - matchRegex:
           path: data["rabbitmq-env.conf"]

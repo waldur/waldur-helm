@@ -14,7 +14,8 @@ waldur-helm/
 │   └── test/                     # Test values + fixtures (values.yaml, k8s/, images/, ssh/, mastermind_templates/)
 ├── docs/                         # Operator documentation (synced into waldur-docs)
 ├── scripts/
-│   └── set-version.sh            # Bumps Chart.yaml + waldur.imageTag + waldur.homeport.imageTag
+│   ├── set-version.sh            # Bumps Chart.yaml + waldur.imageTag + waldur.homeport.imageTag
+│   └── test-bundled-rabbitmq-kind.sh  # Boots the bundled broker on a kind cluster of one IP family (CI)
 ├── postgresql-values.yaml        # Reference values for PostgreSQL as a separate release
 ├── rmq-values.yaml               # Reference values for RabbitMQ as a separate release
 └── README.md                     # User-facing install instructions
@@ -95,6 +96,7 @@ CI pulls templates from `waldur/waldur-pipelines`. Jobs:
 | `Run linter` | MRs, master, tags | `helm dep update` + `helm lint` (twice: default & test values) + `helm unittest`, then renders templates and `py_compile`s the rendered override config |
 | `Validate release installation (dry-run)` | MRs, master, tags | `helm install --dry-run --debug` against the test k8s cluster |
 | `Test release installation and readiness` | MRs / scheduled / triggered, when `waldur/**` changed | Cleans up the previous test release and its Matrix state (`helm uninstall --wait`, leftover jobs/PVCs, the Matrix setup Secret and settings), then a real `helm install --wait --timeout 20m0s` on the test cluster, then `helm list`; one job, so the `waldur-helm-test` resource group keeps pipelines from interleaving |
+| `Test bundled RabbitMQ on kind` | master, tags, scheduled; MRs touching chart deps, values, the RabbitMQ IPv6 wiring or the script | `scripts/test-bundled-rabbitmq-kind.sh` per IP family (`ipv4`, `ipv6`, `dual`): a kind cluster in the job's docker-in-docker, the default-values broker applied, then readiness, no restarts or boot errors, listener connectivity, and `-proto_dist inet6_tcp` on IPv6-only only. Run it locally with `KIND_API_PORT=16443 scripts/test-bundled-rabbitmq-kind.sh ipv4` |
 | `Publish new chart version and update docs on github` | on tag | Packages the chart, pushes to the `gh-pages` branch (the `waldur.github.io/waldur-helm/` index) |
 | `Check for deprecated Kubernetes resources` | periodic | Catches drift against current k8s APIs |
 | `Scan images` | master / tags / scheduled; MRs touching chart values, templates or deps | Grype scan of every image in a render with all image-bearing components on (`waldur/test/values-image-scan.yaml`); fixable High+ findings fail it, `allow_failure`. Enable new optional images in that file. Accepted findings go in `.grype.yaml` |

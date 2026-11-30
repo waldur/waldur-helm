@@ -292,8 +292,15 @@ Validate bundled dependencies (dry-run):
       - IP_FAMILY: [ipv4, ipv6, dual]
   variables:
     KIND_API_HOST: docker
+    # Images through the registry mirror rather than straight from Docker Hub
+    # (rate limits, six jobs pulling the same images): the kind node image as
+    # kind ${KIND_VERSION} pins it, and the broker images the test starts.
+    KIND_NODE_IMAGE: registry.hpc.ut.ee/mirror/kindest/node:v1.32.2@sha256:f226345927d7e348497136874b6d207e0b32cc52154ad8323129352923a3142f
+    BROKER_IMAGE_REGISTRY: registry.hpc.ut.ee/mirror
     # Bump a version together with its checksum (linux-amd64), taken from the
-    # project's release page, so the change is reviewable.
+    # project's release page, so the change is reviewable. A kind bump also
+    # moves KIND_NODE_IMAGE above to the node image that release pins
+    # (pkg/apis/config/defaults/image.go).
     KIND_VERSION: v0.27.0
     KIND_SHA256: a6875aaea358acf0ac07786b1a6755d08fd640f4c79b7a2e46681cc13f49a04b
     KUBECTL_VERSION: v1.32.2

@@ -24,6 +24,13 @@
 # waldur/charts (helm dependency update waldur/). KIND_API_HOST/KIND_API_PORT
 # say where this shell reaches the kind API server: "docker" under GitLab's
 # docker-in-docker service, 127.0.0.1 (the default) on a workstation.
+#
+# Images come from Docker Hub unless redirected: KIND_NODE_IMAGE names the kind
+# node image (pass kind's own pinned one through a mirror), and
+# BROKER_IMAGE_REGISTRY a Docker Hub mirror (e.g. registry.hpc.ut.ee/mirror)
+# for the broker's images, rabbitmq and its busybox init container. It is set
+# as global.imageRegistry, which the chart sets and which wins over the
+# subchart's image.registry.
 set -euo pipefail
 
 usage="usage: $0 <ipv4|ipv6|dual> [--upgrade-from <version|latest-stable>]"
@@ -91,7 +98,8 @@ kubeadmConfigPatches:
 EOF
 
 echo "Creating $family kind cluster"
-kind create cluster --name "$cluster" --config "$work/kind.yaml" --kubeconfig "$KUBECONFIG" --wait 180s ||
+kind create cluster --name "$cluster" --config "$work/kind.yaml" --kubeconfig "$KUBECONFIG" --wait 180s \
+    ${KIND_NODE_IMAGE:+--image "$KIND_NODE_IMAGE"} ||
     { echo "FAIL ($family): kind could not create the cluster" >&2; exit 1; }
 kubectl config set-cluster "kind-$cluster" --server "https://$api_host:$api_port" >/dev/null
 kubectl -n kube-system wait pod -l k8s-app=kube-dns --for=condition=Ready --timeout=180s ||
@@ -99,8 +107,12 @@ kubectl -n kube-system wait pod -l k8s-app=kube-dns --for=condition=Ready --time
 
 # Only the broker: the subchart's objects and the chart's IPv6 wiring, from the
 # chart's default values (so the default image tag is what gets tested).
+image_overrides=()
+if [ -n "${BROKER_IMAGE_REGISTRY:-}" ]; then
+    image_overrides=(--set "global.imageRegistry=$BROKER_IMAGE_REGISTRY")
+fi
 render_broker() { # render_broker <chart dir> <output file>
-    helm template waldur "$1" --namespace "$ns" \
+    helm template waldur "$1" --namespace "$ns" ${image_overrides[@]+"${image_overrides[@]}"} \
         --set rabbitmq.enabled=true \
         --set postgresql.enabled=false \
         --set rabbitmq.resources.requests.cpu=250m \

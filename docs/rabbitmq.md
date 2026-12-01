@@ -68,7 +68,7 @@ separate parts of RabbitMQ default to IPv4 and both are redirected:
 
 | part | what defaults to IPv4 | how the chart fixes it |
 |---|---|---|
-| Erlang name resolution | epmd resolves the node's own hostname through `inet`, which asks for A records only | an inetrc with `{inet6, true}` plus `-proto_dist inet6_tcp`, applied from a `rabbitmq-env.conf` that tests `/proc/net/if_inet6` at container start |
+| Erlang name resolution | epmd resolves the node's own hostname through `inet`, which asks for A records only | an inetrc with `{inet6, true}` plus `-proto_dist inet6_tcp`, applied from a `rabbitmq-env.conf` only when, at container start, the node's host name has no IPv4 address |
 | Cowboy HTTP listeners | the management API (15672) and web-STOMP (15674) bind `0.0.0.0` | `management.tcp.ip = ::` and `web_stomp.tcp.ip = ::` in `rabbitmq.config.extraConfiguration` |
 
 Without the first, the broker aborts at boot even though the AAAA record
@@ -77,6 +77,14 @@ resolves:
 ```text
 {epmd_error,"<pod>.<svc>.<ns>.svc.cluster.local",nxdomain}
 ```
+
+The same settings must not reach an IPv4-only or dual-stack pod. Since
+Erlang/OTP 28 (RabbitMQ 4.4 images ship OTP 29) the node's startup lookup of its
+own host name honours `{inet6, true}`, so an A-only name resolves to nothing and
+the broker aborts with the same `epmd_error ... nxdomain`. That is why the env
+file checks `getent -s files ahostsv4` for the node's host name, which kubelet
+writes into `/etc/hosts`, rather than only whether the kernel has IPv6. CI boots the bundled
+broker on IPv4-only, IPv6-only and dual-stack kind clusters to keep it that way.
 
 The CLI half of it (`CTL_ERL_ARGS`) is not optional. Both the liveness and the
 readiness probe run `rabbitmq-diagnostics -q check_running`, so without it the

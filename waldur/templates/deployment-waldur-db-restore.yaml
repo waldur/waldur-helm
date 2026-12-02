@@ -39,8 +39,7 @@ spec:
             {{- include "waldur.backupStorage.credentials" . | nindent 12 }}
             - name: MINIO_BUCKET
               value: {{ .Values.backupStorage.bucketName | quote }}
-            - name: MINIO_API_VERSION
-              value: "S3v4"
+            {{- include "waldur.backupStorage.rclone" . | nindent 12 }}
           volumeMounts:
             - name: waldur-db-backup-minio-auth
               mountPath: /usr/local/bin/db-backup-minio-auth

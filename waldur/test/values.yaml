@@ -604,8 +604,8 @@ postgresBackup:
   name: "waldur"
 
 # S3-compatible destination for the optional postgresBackup CronJobs.
-# Any S3 endpoint works -- the jobs use the `mc` client, so MinIO, AWS S3,
-# Ceph RGW and friends are all fine. Only consulted when
+# Any S3 endpoint works -- the jobs use rclone with path-style requests, so
+# MinIO, Ceph RGW, NooBaa and AWS S3 are all fine. Only consulted when
 # postgresBackup.enabled is true.
 backupStorage:
   accessKey: "accessKey"

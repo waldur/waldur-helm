@@ -141,7 +141,11 @@ start_api() {
         kill "$pf_pid" 2>/dev/null || true
         wait "$pf_pid" 2>/dev/null || true
     fi
-    kubectl -n "$ns" port-forward pod/waldur-rabbitmq-0 :15672 >"$work/port-forward.log" 2>&1 &
+    # Created here, not by the redirect below: the background child opens that
+    # one, so the sed in the loop could otherwise run before the file exists
+    # and, under set -e and pipefail, end the script without a word.
+    : >"$work/port-forward.log"
+    kubectl -n "$ns" port-forward pod/waldur-rabbitmq-0 :15672 >>"$work/port-forward.log" 2>&1 &
     pf_pid=$!
     for _ in $(seq 1 30); do
         kill -0 "$pf_pid" 2>/dev/null || break

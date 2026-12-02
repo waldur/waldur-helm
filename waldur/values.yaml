@@ -975,8 +975,8 @@ postgresBackup:
   name: "waldur"
 
 # S3-compatible destination for the optional postgresBackup CronJobs.
-# Any S3 endpoint works -- the jobs use the `mc` client, so MinIO, AWS S3,
-# Ceph RGW and friends are all fine. Only consulted when
+# Any S3 endpoint works -- the jobs use rclone with path-style requests, so
+# MinIO, Ceph RGW, NooBaa and AWS S3 are all fine. Only consulted when
 # postgresBackup.enabled is true.
 backupStorage:
   # Plain credentials, rendered into the pod specs as env values. Prefer
@@ -994,6 +994,11 @@ backupStorage:
   bucketName: data
   ## min.io service endpoint used for communication inside a cluster
   endpoint: "http://minio.default.svc.cluster.local:9000" ## See docs/service-endpoint.md for details.
+  # Region the requests are signed for. Empty means us-east-1, which fits most
+  # MinIO, Ceph RGW and NooBaa setups; set it for an AWS S3 bucket in another
+  # region (with the regional endpoint, e.g. https://s3.eu-west-1.amazonaws.com)
+  # or a server with a configured region (e.g. MINIO_REGION).
+  region: ""
 
 rabbitmq:
   enabled: false

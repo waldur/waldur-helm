@@ -1,0 +1,225 @@
+suite: backup jobs use rclone
+templates:
+  - templates/config-waldur-db-backup-script.yaml
+  - templates/config-waldur-db-backup-rotation-script.yaml
+  - templates/config-waldur-db-backup-minio-auth.yaml
+  - templates/cronjob-waldur-db-backup.yaml
+  - templates/cronjob-waldur-db-backup-rotation.yaml
+  - templates/deployment-waldur-db-restore.yaml
+
+tests:
+  - it: leaves no mc call in the scripts
+    set:
+      postgresBackup.enabled: true
+    asserts:
+      - notMatchRegex:
+          path: data.backup
+          pattern: '(^|\s)mc\s'
+        template: templates/config-waldur-db-backup-script.yaml
+      - matchRegex:
+          path: data.backup
+          pattern: 'rclone copyto "\$LOCAL_PG_BACKUPS_DIR/\$BACKUP_NAME" "\$MINIO_PG_BACKUPS_DIR/\$BACKUP_NAME"'
+        template: templates/config-waldur-db-backup-script.yaml
+      - notMatchRegex:
+          path: data.backup-rotation
+          pattern: '(^|\s)mc\s'
+        template: templates/config-waldur-db-backup-rotation-script.yaml
+      - matchRegex:
+          path: data.backup-rotation
+          pattern: 'rclone deletefile '
+        template: templates/config-waldur-db-backup-rotation-script.yaml
+      - notMatchRegex:
+          path: data.minio-auth
+          pattern: '(^|\s)mc\s'
+        template: templates/config-waldur-db-backup-minio-auth.yaml
+      - matchRegex:
+          path: data.minio-auth
+          pattern: 'rclone lsf '
+        template: templates/config-waldur-db-backup-minio-auth.yaml
+
+  # Kubernetes expands $(VAR) only from variables defined earlier in the list,
+  # which is why the remote is built from the MINIO_* variables.
+  - it: builds the rclone remote from the endpoint and plain credentials
+    set:
+      postgresBackup.enabled: true
+      backupStorage.endpoint: https://s3.example.com
+      backupStorage.accessKey: plain-access
+      backupStorage.secretKey: plain-secret
+    asserts:
+      - contains: &endpoint
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_PG_ENDPOINT
+            value: $(MINIO_SERVER)
+        template: templates/cronjob-waldur-db-backup.yaml
+      - contains: &accessKey
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_PG_ACCESS_KEY_ID
+            value: $(MINIO_ACCESS_KEY)
+        template: templates/cronjob-waldur-db-backup.yaml
+      - contains: &secretKey
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_PG_SECRET_ACCESS_KEY
+            value: $(MINIO_SECRET_KEY)
+        template: templates/cronjob-waldur-db-backup.yaml
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: MINIO_SERVER
+            value: https://s3.example.com
+        template: templates/cronjob-waldur-db-backup.yaml
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: MINIO_ACCESS_KEY
+            value: plain-access
+        template: templates/cronjob-waldur-db-backup.yaml
+      - contains: *endpoint
+        template: templates/cronjob-waldur-db-backup-rotation.yaml
+      - contains: *accessKey
+        template: templates/cronjob-waldur-db-backup-rotation.yaml
+      - contains: *secretKey
+        template: templates/cronjob-waldur-db-backup-rotation.yaml
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_PG_ACCESS_KEY_ID
+            value: $(MINIO_ACCESS_KEY)
+        template: templates/deployment-waldur-db-restore.yaml
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_PG_SECRET_ACCESS_KEY
+            value: $(MINIO_SECRET_KEY)
+        template: templates/deployment-waldur-db-restore.yaml
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_PG_NO_CHECK_BUCKET
+            value: "true"
+        template: templates/deployment-waldur-db-restore.yaml
+
+  - it: builds the rclone remote from an existing Secret as well
+    set:
+      postgresBackup.enabled: true
+      backupStorage.existingSecret.name: backup-s3
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: MINIO_ACCESS_KEY
+            valueFrom:
+              secretKeyRef:
+                name: backup-s3
+                key: AWS_ACCESS_KEY_ID
+        template: templates/cronjob-waldur-db-backup.yaml
+      - contains: *accessKey
+        template: templates/cronjob-waldur-db-backup.yaml
+      - contains: *secretKey
+        template: templates/cronjob-waldur-db-backup.yaml
+      - contains: *accessKey
+        template: templates/cronjob-waldur-db-backup-rotation.yaml
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_PG_SECRET_ACCESS_KEY
+            value: $(MINIO_SECRET_KEY)
+        template: templates/deployment-waldur-db-restore.yaml
+
+  - it: signs for the configured region only when one is set
+    set:
+      postgresBackup.enabled: true
+      backupStorage.region: eu-west-1
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_PG_REGION
+            value: eu-west-1
+        template: templates/cronjob-waldur-db-backup.yaml
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_PG_REGION
+            value: eu-west-1
+        template: templates/cronjob-waldur-db-backup-rotation.yaml
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_PG_REGION
+            value: eu-west-1
+        template: templates/deployment-waldur-db-restore.yaml
+
+  - it: leaves the region unset by default
+    set:
+      postgresBackup.enabled: true
+    asserts:
+      - notContains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_PG_REGION
+          any: true
+        template: templates/cronjob-waldur-db-backup.yaml
+      - notContains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_PG_REGION
+          any: true
+        template: templates/cronjob-waldur-db-backup-rotation.yaml
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: RCLONE_CONFIG_PG_REGION
+          any: true
+        template: templates/deployment-waldur-db-restore.yaml
+
+  - it: no longer sets MINIO_API_VERSION
+    set:
+      postgresBackup.enabled: true
+    asserts:
+      - notContains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: MINIO_API_VERSION
+          any: true
+        template: templates/cronjob-waldur-db-backup.yaml
+      - notContains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: MINIO_API_VERSION
+          any: true
+        template: templates/cronjob-waldur-db-backup-rotation.yaml
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: MINIO_API_VERSION
+          any: true
+        template: templates/deployment-waldur-db-restore.yaml
+
+  - it: stops the scripts on a failure anywhere in a pipeline
+    set:
+      postgresBackup.enabled: true
+    asserts:
+      - matchRegex:
+          path: data.backup
+          pattern: '(?m)^set -eo pipefail$'
+        template: templates/config-waldur-db-backup-script.yaml
+      - matchRegex:
+          path: data.backup-rotation
+          pattern: '(?m)^set -eo pipefail$'
+        template: templates/config-waldur-db-backup-rotation-script.yaml
+      - matchRegex:
+          path: data.minio-auth
+          pattern: '(?m)^set -eo pipefail$'
+        template: templates/config-waldur-db-backup-minio-auth.yaml
+
+  - it: fails the backup Job when the backup script fails
+    set:
+      postgresBackup.enabled: true
+    asserts:
+      - matchRegex:
+          path: spec.jobTemplate.spec.template.spec.containers[0].command[2]
+          pattern: 'doWork \|\| exit;'
+        template: templates/cronjob-waldur-db-backup.yaml

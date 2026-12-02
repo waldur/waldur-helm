@@ -6,28 +6,34 @@ metadata:
 data:
   backup-rotation: |-
     #!/bin/bash
-    set -e
+    set -eo pipefail
 
-    export MINIO_PG_BACKUPS_DIR=pg/$MINIO_BUCKET/backups/postgres
+    # `pg:` is the rclone remote set up from the pod's RCLONE_CONFIG_PG_* env.
+    export MINIO_PG_BACKUPS_DIR=pg:$MINIO_BUCKET/backups/postgres
     export MAX_BACKUPS_NUMBER={{ .Values.postgresBackup.maxNumber }}
 
-    echo "[+] MINIO_PG_BACKUPS_DIR: $MINIO_PG_BACKUPS_DIR"
+    echo "[+] MINIO_PG_BACKUPS_DIR: $MINIO_PG_BACKUPS_DIR ($MINIO_SERVER)"
 
-    echo "[+] Setting up the postgres alias for minio server ($MINIO_SERVER)"
-    mc alias set pg "$MINIO_SERVER" "$MINIO_ACCESS_KEY" "$MINIO_SECRET_KEY" --api "$MINIO_API_VERSION" > /dev/null
-
-    export BACKUPS_NUMBER=$(mc find $MINIO_PG_BACKUPS_DIR -name "*.sql.gz" | wc -l)
-    export EXTRA_BACKUPS_NUMBER=$(( $BACKUPS_NUMBER - $MAX_BACKUPS_NUMBER ))
+    # Paths relative to the backups dir, oldest first: with one
+    # postgresBackup.name the names differ only by date, so name order is age
+    # order. A listing error stops the script.
+    BACKUPS=$(rclone lsf -R --files-only --include "*.sql.gz" "$MINIO_PG_BACKUPS_DIR" | sort)
+    BACKUPS_NUMBER=$(printf '%s' "$BACKUPS" | grep -c '' || true)
+    EXTRA_BACKUPS_NUMBER=$(( BACKUPS_NUMBER - MAX_BACKUPS_NUMBER ))
 
     echo "[+] Total number of fresh backups : $BACKUPS_NUMBER"
     echo "[+] Maximum number of backups     : $MAX_BACKUPS_NUMBER"
     echo "[+] Number of extra backups       : $EXTRA_BACKUPS_NUMBER"
 
     if [ $EXTRA_BACKUPS_NUMBER -gt 0 ]; then
-      export EXTRA_BACKUPS=$(mc find $MINIO_PG_BACKUPS_DIR -name "*.sql.gz" | sort | head --lines=$EXTRA_BACKUPS_NUMBER)
+      # sed reads all of its input, so printf never gets SIGPIPE under pipefail.
+      EXTRA_BACKUPS=$(printf '%s\n' "$BACKUPS" | sed -n "1,${EXTRA_BACKUPS_NUMBER}p")
       echo "[+] Extra backups: $EXTRA_BACKUPS"
       echo "[+] Deleting them"
-      mc rm $EXTRA_BACKUPS
+      printf '%s\n' "$EXTRA_BACKUPS" | while IFS= read -r BACKUP; do
+        rclone deletefile "$MINIO_PG_BACKUPS_DIR/$BACKUP"
+        echo "Removed $MINIO_PG_BACKUPS_DIR/$BACKUP"
+      done
     fi
 
     echo "[+] Finished"

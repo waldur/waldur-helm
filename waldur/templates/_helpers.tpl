@@ -310,6 +310,39 @@ backupStorage.secretKey values.
 {{- end -}}
 
 {{/*
+The S3 destination of the Postgres backup pods as the rclone remote `pg:`,
+configured from the environment alone (no rclone.conf). The values come from
+MINIO_SERVER and the credentials above through Kubernetes' $(VAR) expansion,
+so include this after them. The restore pod gets it too, so `rclone ... pg:`
+works there by hand.
+*/}}
+{{- define "waldur.backupStorage.rclone" -}}
+- name: RCLONE_CONFIG
+  value: /dev/null
+- name: RCLONE_CONFIG_PG_TYPE
+  value: s3
+- name: RCLONE_CONFIG_PG_PROVIDER
+  value: Other
+- name: RCLONE_CONFIG_PG_ENDPOINT
+  value: $(MINIO_SERVER)
+- name: RCLONE_CONFIG_PG_ACCESS_KEY_ID
+  value: $(MINIO_ACCESS_KEY)
+- name: RCLONE_CONFIG_PG_SECRET_ACCESS_KEY
+  value: $(MINIO_SECRET_KEY)
+- name: RCLONE_CONFIG_PG_FORCE_PATH_STYLE
+  value: "true"
+# The bucket already exists, and the credentials may not be allowed to create
+# or even look up buckets.
+- name: RCLONE_CONFIG_PG_NO_CHECK_BUCKET
+  value: "true"
+{{- with .Values.backupStorage.region }}
+# Without it requests are signed for us-east-1.
+- name: RCLONE_CONFIG_PG_REGION
+  value: {{ . | quote }}
+{{- end }}
+{{- end -}}
+
+{{/*
 Add environment variables to configure private database
 */}}
 {{- define "waldur.env.initdb" -}}

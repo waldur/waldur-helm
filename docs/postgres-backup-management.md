@@ -16,20 +16,34 @@ Backup configuration values (`postgresBackup` prefix):
 
 - `maxNumber` - maximum number of backups to store
 
-- `image` - Docker image containing the `postgres` client tools and the MinIO client (`mc`). Its Postgres major version must match the server's: `pg_dump` refuses to dump a newer server
+- `image` - Docker image containing the `postgres` client tools and [rclone](https://rclone.org/). Its Postgres major version must match the server's: `pg_dump` refuses to dump a newer server
 
   ([opennode/postgres-minio](https://hub.docker.com/r/opennode/postgres-minio)
   by default; its `17` tag is rebuilt weekly in place, and `imagePullPolicy`
-  (default `Always`) makes every job run pick up the rebuild)
+  (default `Always`) makes every job run pick up the rebuild). Images built
+  before rclone was added carry only `mc`, which the jobs no longer call: if you
+  pin a dated tag or mirror the image, refresh it before upgrading the chart
 
 ## Backup storage
 
-Backups go to an S3-compatible bucket (`backupStorage` prefix). The jobs use the
-`mc` client, so MinIO, AWS S3, Ceph RGW and similar endpoints all work:
+Backups go to an S3-compatible bucket (`backupStorage` prefix). The jobs use
+rclone with path-style requests, so MinIO, Ceph RGW, NooBaa, AWS S3 and similar
+endpoints all work. The backup, rotation and restore pods configure the rclone
+remote `pg:` from these values through `RCLONE_CONFIG_PG_*` environment
+variables; there is no rclone config file. The `MINIO_API_VERSION` variable
+that the earlier `mc`-based jobs read is no longer set or used:
 
 - `endpoint` - S3 endpoint URL, e.g. `http://minio.default.svc.cluster.local:9000`
 
 - `bucketName` - bucket the backups are written to (under `backups/postgres/`)
+
+- `region` - region the requests are signed for. Empty (the default) means
+  `us-east-1`, which fits most MinIO, Ceph RGW and NooBaa setups. Set it for an
+  AWS S3 bucket in another region, or for a server with a configured region
+  (e.g. MinIO's `MINIO_REGION`, a Ceph RGW zonegroup); unlike `mc`, rclone does
+  not detect the bucket's region. On AWS S3 also point `endpoint` at the
+  regional endpoint, e.g. `https://s3.eu-west-1.amazonaws.com`: requests are
+  path-style, so the global endpoint answers with a redirect
 
 - `existingSecret.name` - name of a Secret in the release namespace holding the
   S3 credentials. When set, the backup, rotation and restore pods read the
@@ -93,19 +107,18 @@ This will give you access to a terminal of a restoration pod. In this shell, ple
 db-backup-minio-auth
 ```
 
-This will print the recent 5 backups available for restoration. Example:
+This will print the recent 5 backups available for restoration, with their upload time and size in bytes. Example:
 
 ```bash
 root@waldur-db-restore-ff7f586bb-nb8jt:/# db-backup-minio-auth
 [+] LOCAL_PG_BACKUPS_DIR :
-[+] MINIO_PG_BACKUPS_DIR : pg/data/backups/postgres
-[+] Setting up the postgres alias for minio server (<http://minio.default.svc.cluster.local:9000)>
+[+] MINIO_PG_BACKUPS_DIR : pg:data/backups/postgres (http://minio.default.svc.cluster.local:9000)
 [+] Last 5 backups
-[2022-12-01 05:00:02 UTC]  91KiB backup-2022-12-01-05-00.sql.gz
-[2022-11-30 05:00:02 UTC]  91KiB backup-2022-11-30-05-00.sql.gz
-[2022-11-29 05:00:02 UTC]  91KiB backup-2022-11-29-05-00.sql.gz
-[2022-11-28 16:30:37 UTC]  91KiB backup-2022-11-28-16-30.sql.gz
-[2022-11-28 16:28:27 UTC]  91KiB backup-2022-11-28-16-28.sql.gz
+2022-12-01 05:00:02  93184  backup-2022-12-01-05-00.sql.gz
+2022-11-30 05:00:02  93184  backup-2022-11-30-05-00.sql.gz
+2022-11-29 05:00:02  93184  backup-2022-11-29-05-00.sql.gz
+2022-11-28 16:30:37  93184  backup-2022-11-28-16-30.sql.gz
+2022-11-28 16:28:27  93184  backup-2022-11-28-16-28.sql.gz
 [+] Finished
 ```
 
@@ -114,7 +127,7 @@ As you can see, the backup name contains the date and time when it was created i
 ```bash
   db-backup-minio-auth
   export BACKUP_FILENAME=<SELECTED_BACKUP>
-  mc cp pg/$MINIO_BUCKET/backups/postgres/$BACKUP_FILENAME backup.sql.gz
+  rclone copyto pg:$MINIO_BUCKET/backups/postgres/$BACKUP_FILENAME backup.sql.gz
   gzip -d backup.sql.gz
   # Be careful: the next lines have potentially danger operations
   psql -d postgres -c "SELECT pg_terminate_backend(pg_stat_activity.pid) FROM pg_stat_activity WHERE pg_stat_activity.datname = 'waldur' AND pid <> pg_backend_pid();"

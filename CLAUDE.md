@@ -107,6 +107,7 @@ CI cluster credentials are in `K8S_CONFIG_WALDUR_HELM_TEST` (GitLab CI variable)
 ## Conventions / gotchas
 
 - **Configmap + volume mount**: new server-side config files require (a) `config-*.yaml` template, (b) volume + volumeMount in every relevant deployment, (c) corresponding entry in `values.yaml`.
+- **override.conf.py lives in `_override-conf.tpl`** (`waldur.overrideConf`), not inline in `config-override.yaml`, so Deployments can hash it. A new Deployment that mounts `api-override-config` needs `checksum/override-config: {{ include "waldur.overrideConf" . | sha256sum }}` on its pod template, or it keeps stale settings across upgrades (`tests/config-override-checksum_test.yaml` lists the current ones).
 - **Subchart upgrades**: bump the version in `Chart.yaml` only after testing locally, then run `helm dep update waldur/` and inspect `Chart.lock`. The CloudPirates charts release very frequently and pin images by digest, so a chart bump is also an image bump.
 - **`externalDB` wins**: when `externalDB.enabled` is true the bundled `postgresql` subchart is ignored by the helpers, so do not enable both and expect the subchart to be used.
 - **`docs/` content is synced** into the `waldur-docs` repo via `external-sources.yml` there. Edit here; don't edit the synced copy in waldur-docs.

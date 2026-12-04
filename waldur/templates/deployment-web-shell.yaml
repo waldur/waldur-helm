@@ -21,6 +21,8 @@ spec:
       labels:
         app: waldur-mastermind-web-shell
         {{ include "waldur.labels" . | nindent 8 }}
+      annotations:
+        checksum/override-config: {{ include "waldur.overrideConf" . | sha256sum }}
     spec:
       {{ if .Values.imagePullSecrets }}
       imagePullSecrets:

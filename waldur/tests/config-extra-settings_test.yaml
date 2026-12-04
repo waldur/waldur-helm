@@ -1,0 +1,90 @@
+suite: extra Django settings
+templates:
+  - templates/config-override.yaml
+
+tests:
+  - it: adds nothing when unset
+    asserts:
+      - notMatchRegex:
+          path: data["override.conf.py"]
+          pattern: waldur\.extraSettings
+
+  - it: appends the fragment after everything the chart generates
+    set:
+      waldur.extraSettings: |
+        TIME_ZONE = "Europe/Tallinn"
+        WALDUR_CORE["SITE_NAME"] = "Example"
+    asserts:
+      - matchRegex:
+          path: data["override.conf.py"]
+          pattern: '"X-Reauthentication-Grant",\n\)\n\n#\n# waldur\.extraSettings\n#\nTIME_ZONE = "Europe/Tallinn"\nWALDUR_CORE\["SITE_NAME"\] = "Example"$'
+
+  # Python's dicts and f-strings would collide with Helm's template syntax,
+  # so the value is never evaluated as a template.
+  - it: keeps template syntax literal
+    set:
+      waldur.extraSettings: |
+        A = "{{ .Values.homeportHostname }}"
+        B = f"{A} {{literal}}"
+    asserts:
+      - matchRegex:
+          path: data["override.conf.py"]
+          pattern: 'A = "\{\{ \.Values\.homeportHostname \}\}"\nB = f"\{A\} \{\{literal\}\}"$'
+
+  - it: can override the chart's LDAP settings
+    set:
+      waldur.authMethods:
+        - LOCAL_SIGNIN
+        - LDAP
+      waldur.extraSettings: |
+        AUTH_LDAP_USER_DN_TEMPLATE = "cn=%(user)s,ou=people,dc=example,dc=org"
+    asserts:
+      - matchRegex:
+          path: data["override.conf.py"]
+          pattern: "(?s)AUTH_LDAP_USER_DN_TEMPLATE = 'uid=%\\(user\\)s,'.*AUTH_LDAP_USER_DN_TEMPLATE = \"cn=%\\(user\\)s,ou=people,dc=example,dc=org\"$"
+
+  - it: rejects a map written without a block scalar
+    set:
+      waldur.extraSettings:
+        TIME_ZONE: Europe/Tallinn
+    asserts:
+      - failedTemplate:
+          errorPattern: waldur.extraSettings must be a string of Python
+
+  # Any line break other than \n would start a line at column 0 and end the
+  # ConfigMap's block scalar.
+  - it: rejects carriage returns
+    set:
+      waldur.extraSettings: "A = 1\r\nB = 2\n"
+    asserts:
+      - failedTemplate:
+          errorPattern: waldur.extraSettings may contain only printable characters
+
+  - it: rejects Unicode line separators
+    set:
+      waldur.extraSettings: "A = 1 B = 2\n"
+    asserts:
+      - failedTemplate:
+          errorPattern: waldur.extraSettings may contain only printable characters
+
+  - it: rejects a form feed
+    set:
+      waldur.extraSettings: "A = 1\fB = 2\n"
+    asserts:
+      - failedTemplate:
+          errorPattern: waldur.extraSettings may contain only printable characters
+
+  - it: rejects a byte-order mark
+    set:
+      waldur.extraSettings: "\ufeffA = 1\n"
+    asserts:
+      - failedTemplate:
+          errorPattern: waldur.extraSettings may contain only printable characters
+
+  - it: accepts tabs and non-ASCII text
+    set:
+      waldur.extraSettings: "A = {\n\t'name': 'Tervitus, õpetaja – ünd 東京',\n}\n"
+    asserts:
+      - matchRegex:
+          path: data["override.conf.py"]
+          pattern: "Tervitus, õpetaja – ünd 東京"

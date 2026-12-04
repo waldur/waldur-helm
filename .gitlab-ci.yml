@@ -48,12 +48,14 @@ Run linter:
     - yq e '.data."override.conf.py"' rendered-templates/waldur/templates/config-override.yaml > rendered-templates/waldur/templates/override.conf.py
     - python3 -m py_compile rendered-templates/waldur/templates/override.conf.py
     # Optional settings render more Python into override.conf.py than the test
-    # values do (the read-only and replica connections, the proxy count), so
-    # compile that render as well. The grep guards against an empty file,
-    # which compiles, should the render fail.
-    - helm template waldur -f waldur/test/values.yaml --set readonlyDB.enabled=true --set readonlyDBReplica.enabled=true --set waldur.trustedProxyCount=2 --show-only templates/config-override.yaml > rendered-templates/config-override-optional.yaml
+    # values do (the read-only and replica connections, the proxy count, an
+    # appended waldur.extraSettings fragment), so compile that render as well.
+    # The greps guard against an empty file, which compiles, should the render
+    # fail.
+    - helm template waldur -f waldur/test/values.yaml -f waldur/test/values-extra-settings.yaml --set readonlyDB.enabled=true --set readonlyDBReplica.enabled=true --set waldur.trustedProxyCount=2 --show-only templates/config-override.yaml > rendered-templates/config-override-optional.yaml
     - yq e '.data."override.conf.py"' rendered-templates/config-override-optional.yaml > rendered-templates/override-optional.conf.py
     - grep -q "DATABASES\['read_db'\]" rendered-templates/override-optional.conf.py
+    - grep -q "AUTH_LDAP_USER_SEARCH = LDAPSearch" rendered-templates/override-optional.conf.py
     - python3 -m py_compile rendered-templates/override-optional.conf.py
     # Gateway API path renders alongside the same known configuration, plus
     # ingress (both enabled at once, see waldur/test/values-gateway.yaml).

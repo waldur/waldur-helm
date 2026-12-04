@@ -12,6 +12,12 @@ spec:
   progressDeadlineSeconds: 2400
   {{- end }}
   replicas: {{ min 1 (.Values.replicaCount.beat | int) }}
+  # Exactly one scheduler. A rolling update starts the new pod before stopping
+  # the old one, and two beats running side by side -- for the whole of the
+  # new pod's migrate initContainer -- each dispatch the periodic tasks.
+  # Recreate stops the old one first; schedules pause until the new one runs.
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: waldur-mastermind-beat
@@ -25,7 +31,10 @@ spec:
         {{- end }}
       annotations:
         checksum/custom-roles: {{ include (print $.Template.BasePath "/config-custom-roles.yaml") . | sha256sum }}
-        {{- with .Values.beat.podAnnotations }}
+        checksum/override-config: {{ include "waldur.overrideConf" . | sha256sum }}
+        {{- /* The checksums are the chart's: a podAnnotations entry under the same
+        key would render a duplicate key, so it is dropped. */}}
+        {{- with omit (.Values.beat.podAnnotations | default dict) "checksum/override-config" "checksum/custom-roles" }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
     spec:

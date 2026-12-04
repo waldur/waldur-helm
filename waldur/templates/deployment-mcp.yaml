@@ -31,6 +31,8 @@ spec:
       labels:
         app: waldur-mastermind-mcp
         {{ include "waldur.labels" . | nindent 8 }}
+      annotations:
+        checksum/override-config: {{ include "waldur.overrideConf" . | sha256sum }}
     spec:
       # The server faces the internet and never calls the Kubernetes API.
       automountServiceAccountToken: false

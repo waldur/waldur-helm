@@ -28,7 +28,10 @@ spec:
         {{- end }}
       annotations:
         checksum/custom-roles: {{ include (print $.Template.BasePath "/config-custom-roles.yaml") . | sha256sum }}
-        {{- with .Values.matrixChat.bot.podAnnotations }}
+        checksum/override-config: {{ include "waldur.overrideConf" . | sha256sum }}
+        {{- /* The checksums are the chart's: a podAnnotations entry under the same
+        key would render a duplicate key, so it is dropped. */}}
+        {{- with omit (.Values.matrixChat.bot.podAnnotations | default dict) "checksum/override-config" "checksum/custom-roles" }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
     spec:
@@ -75,9 +78,14 @@ spec:
             {{- . | nindent 13 }}
             {{- end }}
           {{- $envFrom := include "waldur.extraEnvFrom" .Values.matrixChat.bot }}
-          {{- if $envFrom }}
+          {{- if or $envFrom .Values.matrixChat.bot.extraEnvFrom }}
           envFrom:
-            {{- $envFrom | nindent 12 }}
+            {{- with $envFrom }}
+            {{- . | nindent 12 }}
+            {{- end }}
+            {{- with .Values.matrixChat.bot.extraEnvFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
           resources:
             {{- toYaml .Values.matrixChat.bot.resources | nindent 12 }}

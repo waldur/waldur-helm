@@ -25,10 +25,13 @@ spec:
         {{- with .Values.api.podLabels }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
-      {{- with .Values.api.podAnnotations }}
       annotations:
+        checksum/override-config: {{ include "waldur.overrideConf" . | sha256sum }}
+        {{- /* The checksums are the chart's: a podAnnotations entry under the same
+        key would render a duplicate key, so it is dropped. */}}
+        {{- with omit (.Values.api.podAnnotations | default dict) "checksum/override-config" "checksum/custom-roles" }}
         {{- toYaml . | nindent 8 }}
-      {{- end }}
+        {{- end }}
     spec:
       {{ if .Values.imagePullSecrets }}
       imagePullSecrets:

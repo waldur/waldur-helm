@@ -22,3 +22,11 @@ tests:
             name: BEAT_EXTRA
           any: true
         template: templates/deployment-beat.yaml
+
+  # Two schedulers side by side would each dispatch the periodic tasks.
+  - it: is replaced by Recreate, never run twice
+    asserts:
+      - equal:
+          path: spec.strategy.type
+          value: Recreate
+        template: templates/deployment-beat.yaml

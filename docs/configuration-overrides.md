@@ -33,6 +33,147 @@ and refuses changes that the next upgrade would revert. Removing a key from
 `settingsOverrides` hands the setting back to administrators with its current
 value.
 
+## Arbitrary Django settings
+
+`waldur.settingsOverrides` reaches only the settings administrators can change
+at runtime. Django settings, which are read once at startup, come from
+`override.conf.py`, which the chart generates. For a Django setting that no
+dedicated value covers, `waldur.extraSettings` takes a fragment of Python and
+appends it to the end of that file:
+
+```yaml
+waldur:
+  extraSettings: |
+    SESSION_COOKIE_AGE = 8 * 60 * 60
+```
+
+The fragment is copied verbatim. Helm does not evaluate it as a template, so
+`{{ }}`, f-strings and dict literals need no escaping, and values from
+`values.yaml` cannot be referenced in it. It runs after every setting the
+chart generates, so it can also change those settings. Use it only when no
+dedicated value exists, since a setting set this way is no longer kept in
+step with the chart.
+
+### Example: an LDAP directory not laid out like FreeIPA
+
+With `LDAP` in `waldur.authMethods`, the chart configures django-auth-ldap
+for a FreeIPA layout: users are bound as `uid=<username>,<waldur.ldap.userDN>`,
+and groups are `groupOfNames` entries under `cn=groups,<waldur.ldap.baseDN>`.
+For Active Directory, find users by search and read group membership the AD
+way:
+
+```yaml
+waldur:
+  authMethods:
+    - LOCAL_SIGNIN
+    - LDAP
+  ldap:
+    host: "ldaps://ad.example.org"
+    baseDN: "dc=example,dc=org"
+    userDN: "ou=people,dc=example,dc=org"
+    passwordExistingSecret:
+      name: waldur-ldap
+      key: password
+  extraSettings: |
+    from django_auth_ldap.config import ActiveDirectoryGroupType
+
+    # Active Directory answers searches from the domain root with referrals,
+    # which python-ldap would otherwise follow anonymously and fail on.
+    AUTH_LDAP_CONNECTION_OPTIONS = {ldap.OPT_REFERRALS: 0}
+
+    # Search for the user rather than building the DN from a template.
+    AUTH_LDAP_USER_DN_TEMPLATE = None
+    AUTH_LDAP_USER_SEARCH = LDAPSearch(
+        AUTH_LDAP_USER_BASE, ldap.SCOPE_SUBTREE, "(sAMAccountName=%(user)s)"
+    )
+    # The chart builds the bind DN as uid=<waldur.ldap.user>,<userDN>, so
+    # waldur.ldap.user is left unset and the full DN is given here instead.
+    AUTH_LDAP_BIND_DN = "cn=waldur-bind,ou=service,dc=example,dc=org"
+
+    AUTH_LDAP_GROUP_BASE = "ou=groups," + AUTH_LDAP_BASE
+    AUTH_LDAP_GROUP_SEARCH = LDAPSearch(
+        AUTH_LDAP_GROUP_BASE, ldap.SCOPE_SUBTREE, "(objectClass=group)"
+    )
+    AUTH_LDAP_GROUP_TYPE = ActiveDirectoryGroupType()
+    AUTH_LDAP_USER_FLAGS_BY_GROUP = {
+        "is_staff": "cn=waldur-admins," + AUTH_LDAP_GROUP_BASE,
+        "is_support": "cn=waldur-support," + AUTH_LDAP_GROUP_BASE,
+    }
+```
+
+The chart's LDAP block already imports `ldap` and `LDAPSearch` and defines
+`AUTH_LDAP_BASE` and `AUTH_LDAP_USER_BASE`, which the fragment reuses. Without
+`LDAP` in `waldur.authMethods` that block is not rendered, so the fragment
+must import and define what it uses itself. The
+[django-auth-ldap documentation](https://django-auth-ldap.readthedocs.io/en/latest/)
+lists the available settings.
+
+### Secrets
+
+The fragment is stored in a ConfigMap, so do not write secrets into it. Put
+them in a Secret, expose it to the pods with `api.extraEnvVarsSecret`,
+`worker.extraEnvVarsSecret`, `beat.extraEnvVarsSecret` and, with Matrix chat,
+`matrixChat.bot.extraEnvVarsSecret`, and read them with `os.environ.get`:
+
+```yaml
+api:
+  extraEnvVarsSecret: waldur-extra-settings
+worker:
+  extraEnvVarsSecret: waldur-extra-settings
+beat:
+  extraEnvVarsSecret: waldur-extra-settings
+matrixChat:
+  bot:
+    extraEnvVarsSecret: waldur-extra-settings
+waldur:
+  extraSettings: |
+    SOME_API_TOKEN = os.environ.get("SOME_API_TOKEN", "")
+```
+
+The MCP server, the web shell, the init jobs and the SAML2 metadata sync
+cron job also load `override.conf.py`, but have no such setting, so the
+variable is unset there. Always give `os.environ.get` a default:
+`os.environ["NAME"]` raises `KeyError` in those pods and stops them from
+starting.
+
+Pods read these variables only when they start. Changing the Secret does not
+change `override.conf.py`, so it does not restart them (see below): after
+rotating a value, restart the Deployments that use it, for example
+`kubectl rollout restart deployment/waldur-mastermind-api`, and likewise for
+the worker, beat and Matrix bot.
+
+### When it goes wrong, and rollout
+
+Every Waldur pod executes the fragment at startup. A syntax error or an
+exception in it stops all of them from starting; the error names
+`/etc/waldur/override.conf.py`. Check the syntax by rendering the file and
+compiling it before you upgrade:
+
+```bash
+helm template waldur waldur/waldur -f my-values.yaml \
+  --show-only templates/config-override.yaml \
+  | yq e '.data."override.conf.py"' - > override.conf.py
+python3 -m py_compile override.conf.py
+```
+
+Compiling does not run the file, so it does not catch a `NameError` or an
+`ImportError`. The likeliest one is using `ldap` or `LDAPSearch` without
+`LDAP` in `waldur.authMethods`, when the chart's LDAP block, which imports
+them, is not rendered. `pyflakes override.conf.py` reports the names a
+fragment uses without defining or importing them; names it reports that
+mastermind's base settings define, such as `WALDUR_CORE`, are fine.
+
+The Deployments that load `override.conf.py` carry a checksum of it, so a
+`helm upgrade` that changes the fragment restarts them, and a broken fragment
+shows up as failing pods during that upgrade rather than at some later
+restart. Upgrade with `--wait` (or `--atomic`, which also rolls back) so that
+Helm reports those pods failing; without it the upgrade reports success
+whatever the pods do. The API and the workers keep their old pods until new
+ones are ready, but the scheduler (beat), the Matrix bot and the web shell
+are replaced by stopping the old pod first, so they are down until the
+fragment is fixed or the release is rolled back with
+`helm rollback <release>`.
+
 ## Arbitrary feature flags
 
 `waldur.featureFlags` is a free-form map of dotted `"section.key"` feature

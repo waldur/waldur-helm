@@ -478,6 +478,19 @@ waldur:
   # in the admin UI and reapplied on every `helm upgrade`. Removing a key
   # hands it back to administrators with its current value.
   settingsOverrides: {}
+  # Escape hatch for Django settings that no dedicated value covers, such as
+  # the LDAP settings of a directory that is not laid out like FreeIPA.
+  # Unlike settingsOverrides, which only sets admin-configurable runtime
+  # settings, this is Python: it is appended verbatim -- not rendered as a
+  # Helm template -- to the end of override.conf.py, so it runs after, and can
+  # change, everything the chart generates there. Every Waldur pod executes it
+  # at startup, and an error in it stops them all from starting. It is stored
+  # in a ConfigMap, so read secrets from environment variables with
+  # os.environ.get(name, "") rather than writing them here. Prefer a dedicated
+  # value where one exists; see docs/configuration-overrides.md.
+  #   extraSettings: |
+  #     AUTH_LDAP_USER_DN_TEMPLATE = "cn=%(user)s,ou=people,dc=example,dc=org"
+  extraSettings: ""
   # Empty leaves the currency to administrators (Waldur's default is EUR).
   currencyName: ""
   mastermindUrl: ""
@@ -1104,7 +1117,9 @@ matrixChat:
     podLabels: {}
     podAnnotations: {}
     extraEnvVars: []
-    extraEnvFrom: []
+    extraEnvVarsCM: ""       # single ConfigMap name (envFrom.configMapRef)
+    extraEnvVarsSecret: ""   # single Secret name    (envFrom.secretRef)
+    extraEnvFrom: []         # list of EnvFromSource, appended after the two above
     extraVolumes: []
     extraVolumeMounts: []
   # The only gate for the matrix-chat NetworkPolicies (livekit, homeserver).

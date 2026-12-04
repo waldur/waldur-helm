@@ -56,3 +56,31 @@ tests:
             name: BOT_EXTRA
             value: "yes"
         template: templates/deployment-matrix-bot.yaml
+
+  - it: takes env from a Secret, a ConfigMap and extraEnvFrom
+    set:
+      matrixChat.enabled: true
+      matrixChat.bot.extraEnvVarsSecret: bot-secret
+      matrixChat.bot.extraEnvVarsCM: bot-config
+      matrixChat.bot.extraEnvFrom:
+        - secretRef:
+            name: more-secrets
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].envFrom
+          value:
+            - configMapRef:
+                name: bot-config
+            - secretRef:
+                name: bot-secret
+            - secretRef:
+                name: more-secrets
+        template: templates/deployment-matrix-bot.yaml
+
+  - it: renders no envFrom without any of them
+    set:
+      matrixChat.enabled: true
+    asserts:
+      - notExists:
+          path: spec.template.spec.containers[0].envFrom
+        template: templates/deployment-matrix-bot.yaml

@@ -1,0 +1,113 @@
+suite: override.conf.py checksum
+templates:
+  - templates/deployment-api.yaml
+  - templates/deployment-worker.yaml
+  - templates/deployment-beat.yaml
+  - templates/deployment-mcp.yaml
+  - templates/deployment-web-shell.yaml
+  - templates/deployment-matrix-bot.yaml
+  - templates/config-custom-roles.yaml
+
+# Pods read override.conf.py only at startup, so a change to it must roll
+# every Deployment that mounts it -- otherwise a broken waldur.extraSettings
+# fragment surfaces at the next unrelated restart instead of on upgrade.
+tests:
+  - it: annotates the api pods
+    template: templates/deployment-api.yaml
+    set:
+      waldur.mcp.enabled: true
+      waldur.webShell.enabled: true
+      waldur.debug: true
+      matrixChat.enabled: true
+      matrixChat.bot.enabled: true
+    asserts:
+      - matchRegex:
+          path: spec.template.metadata.annotations["checksum/override-config"]
+          pattern: ^[0-9a-f]{64}$
+
+  - it: annotates the worker pods
+    template: templates/deployment-worker.yaml
+    set:
+      waldur.mcp.enabled: true
+      waldur.webShell.enabled: true
+      waldur.debug: true
+      matrixChat.enabled: true
+      matrixChat.bot.enabled: true
+    asserts:
+      - matchRegex:
+          path: spec.template.metadata.annotations["checksum/override-config"]
+          pattern: ^[0-9a-f]{64}$
+
+  - it: annotates the beat pods
+    template: templates/deployment-beat.yaml
+    set:
+      waldur.mcp.enabled: true
+      waldur.webShell.enabled: true
+      waldur.debug: true
+      matrixChat.enabled: true
+      matrixChat.bot.enabled: true
+    asserts:
+      - matchRegex:
+          path: spec.template.metadata.annotations["checksum/override-config"]
+          pattern: ^[0-9a-f]{64}$
+
+  - it: annotates the mcp pods
+    template: templates/deployment-mcp.yaml
+    set:
+      waldur.mcp.enabled: true
+      waldur.webShell.enabled: true
+      waldur.debug: true
+      matrixChat.enabled: true
+      matrixChat.bot.enabled: true
+    asserts:
+      - matchRegex:
+          path: spec.template.metadata.annotations["checksum/override-config"]
+          pattern: ^[0-9a-f]{64}$
+
+  - it: annotates the web-shell pods
+    template: templates/deployment-web-shell.yaml
+    set:
+      waldur.mcp.enabled: true
+      waldur.webShell.enabled: true
+      waldur.debug: true
+      matrixChat.enabled: true
+      matrixChat.bot.enabled: true
+    asserts:
+      - matchRegex:
+          path: spec.template.metadata.annotations["checksum/override-config"]
+          pattern: ^[0-9a-f]{64}$
+
+  - it: annotates the matrix-bot pods
+    template: templates/deployment-matrix-bot.yaml
+    set:
+      waldur.mcp.enabled: true
+      waldur.webShell.enabled: true
+      waldur.debug: true
+      matrixChat.enabled: true
+      matrixChat.bot.enabled: true
+    asserts:
+      - matchRegex:
+          path: spec.template.metadata.annotations["checksum/override-config"]
+          pattern: ^[0-9a-f]{64}$
+
+  - it: keeps api.podAnnotations alongside the checksum
+    template: templates/deployment-api.yaml
+    set:
+      api.podAnnotations:
+        prometheus.io/scrape: "true"
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["prometheus.io/scrape"]
+          value: "true"
+      - exists:
+          path: spec.template.metadata.annotations["checksum/override-config"]
+
+  - it: keeps the chart's checksum over a podAnnotations entry with its key
+    template: templates/deployment-api.yaml
+    set:
+      api.podAnnotations:
+        checksum/override-config: manual
+    asserts:
+      - matchRegex:
+          path: spec.template.metadata.annotations["checksum/override-config"]
+          pattern: ^[0-9a-f]{64}$

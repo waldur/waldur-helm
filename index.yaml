@@ -2,8 +2,42 @@ apiVersion: v1
 entries:
   waldur:
   - apiVersion: v2
+    appVersion: 8.1.5-rc.12
+    created: "2026-12-11T11:21:14.294875825Z"
+    dependencies:
+    - alias: postgresql
+      condition: postgresql.enabled
+      name: postgres
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.22.1
+    - alias: rabbitmq
+      condition: rabbitmq.enabled
+      name: rabbitmq
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.21.34
+    description: Waldur - Open-Source Cloud Marketplace
+    digest: 3c53ebf6598a505799463c017f2d4082cde0a5eaac8ba19f13887ab0f05307eb
+    home: https://waldur.com
+    icon: https://waldur.com/img/favicon.png
+    keywords:
+    - marketplace
+    - openstack
+    - vmware
+    - slurm
+    - billing
+    kubeVersion: '>=1.23.0-0'
+    maintainers:
+    - email: info@opennodecloud.com
+      name: OpenNode team
+      url: https://opennodecloud.com
+    name: waldur
+    type: application
+    urls:
+    - charts/waldur-8.1.5-rc.12.tgz
+    version: 8.1.5-rc.12
+  - apiVersion: v2
     appVersion: 8.1.5-rc.11
-    created: "2026-12-09T06:57:58.298639177Z"
+    created: "2026-12-11T11:21:14.284912512Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -37,7 +71,7 @@ entries:
     version: 8.1.5-rc.11
   - apiVersion: v2
     appVersion: 8.1.5-rc.10
-    created: "2026-12-09T06:57:58.290826455Z"
+    created: "2026-12-11T11:21:14.276160825Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -71,7 +105,7 @@ entries:
     version: 8.1.5-rc.10
   - apiVersion: v2
     appVersion: 8.1.5-rc.9
-    created: "2026-12-09T06:57:58.361597864Z"
+    created: "2026-12-11T11:21:14.366587437Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -105,7 +139,7 @@ entries:
     version: 8.1.5-rc.9
   - apiVersion: v2
     appVersion: 8.1.5-rc.8
-    created: "2026-12-09T06:57:58.353003641Z"
+    created: "2026-12-11T11:21:14.357184236Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -139,7 +173,7 @@ entries:
     version: 8.1.5-rc.8
   - apiVersion: v2
     appVersion: 8.1.5-rc.7
-    created: "2026-12-09T06:57:58.345268669Z"
+    created: "2026-12-11T11:21:14.348514431Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -173,7 +207,7 @@ entries:
     version: 8.1.5-rc.7
   - apiVersion: v2
     appVersion: 8.1.5-rc.6
-    created: "2026-12-09T06:57:58.337186693Z"
+    created: "2026-12-11T11:21:14.338673461Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -207,7 +241,7 @@ entries:
     version: 8.1.5-rc.6
   - apiVersion: v2
     appVersion: 8.1.5-rc.5
-    created: "2026-12-09T06:57:58.33002845Z"
+    created: "2026-12-11T11:21:14.331392064Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -241,7 +275,7 @@ entries:
     version: 8.1.5-rc.5
   - apiVersion: v2
     appVersion: 8.1.5-rc.4
-    created: "2026-12-09T06:57:58.322093755Z"
+    created: "2026-12-11T11:21:14.32331371Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -275,7 +309,7 @@ entries:
     version: 8.1.5-rc.4
   - apiVersion: v2
     appVersion: 8.1.5-rc.3
-    created: "2026-12-09T06:57:58.314272153Z"
+    created: "2026-12-11T11:21:14.31344783Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -309,7 +343,7 @@ entries:
     version: 8.1.5-rc.3
   - apiVersion: v2
     appVersion: 8.1.5-rc.2
-    created: "2026-12-09T06:57:58.306928467Z"
+    created: "2026-12-11T11:21:14.304778575Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -342,7 +376,7 @@ entries:
     version: 8.1.5-rc.2
   - apiVersion: v2
     appVersion: 8.1.5-rc.1
-    created: "2026-12-09T06:57:58.282295732Z"
+    created: "2026-12-11T11:21:14.266238915Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -375,7 +409,7 @@ entries:
     version: 8.1.5-rc.1
   - apiVersion: v2
     appVersion: 8.1.4
-    created: "2026-12-09T06:57:58.275671816Z"
+    created: "2026-12-11T11:21:14.257025207Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -408,7 +442,7 @@ entries:
     version: 8.1.4
   - apiVersion: v2
     appVersion: 8.1.4-rc.6
-    created: "2026-12-09T06:57:58.268457603Z"
+    created: "2026-12-11T11:21:14.249492555Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -441,7 +475,7 @@ entries:
     version: 8.1.4-rc.6
   - apiVersion: v2
     appVersion: 8.1.4-rc.5
-    created: "2026-12-09T06:57:58.261459262Z"
+    created: "2026-12-11T11:21:14.24229786Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -474,7 +508,7 @@ entries:
     version: 8.1.4-rc.5
   - apiVersion: v2
     appVersion: 8.1.4-rc.4
-    created: "2026-12-09T06:57:58.254226258Z"
+    created: "2026-12-11T11:21:14.234255656Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -507,7 +541,7 @@ entries:
     version: 8.1.4-rc.4
   - apiVersion: v2
     appVersion: 8.1.4-rc.3
-    created: "2026-12-09T06:57:58.246971513Z"
+    created: "2026-12-11T11:21:14.225288025Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -540,7 +574,7 @@ entries:
     version: 8.1.4-rc.3
   - apiVersion: v2
     appVersion: 8.1.4-rc.2
-    created: "2026-12-09T06:57:58.239892902Z"
+    created: "2026-12-11T11:21:14.216909125Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -573,7 +607,7 @@ entries:
     version: 8.1.4-rc.2
   - apiVersion: v2
     appVersion: 8.1.4-rc.1
-    created: "2026-12-09T06:57:58.23284824Z"
+    created: "2026-12-11T11:21:14.208107697Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -606,7 +640,7 @@ entries:
     version: 8.1.4-rc.1
   - apiVersion: v2
     appVersion: 8.1.3
-    created: "2026-12-09T06:57:58.22520398Z"
+    created: "2026-12-11T11:21:14.20035086Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -639,7 +673,7 @@ entries:
     version: 8.1.3
   - apiVersion: v2
     appVersion: 8.1.3-rc.24
-    created: "2026-12-09T06:57:58.166096438Z"
+    created: "2026-12-11T11:21:14.136721461Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -672,7 +706,7 @@ entries:
     version: 8.1.3-rc.24
   - apiVersion: v2
     appVersion: 8.1.3-rc.23
-    created: "2026-12-09T06:57:58.159417282Z"
+    created: "2026-12-11T11:21:14.129602266Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -705,7 +739,7 @@ entries:
     version: 8.1.3-rc.23
   - apiVersion: v2
     appVersion: 8.1.3-rc.22
-    created: "2026-12-09T06:57:58.152827837Z"
+    created: "2026-12-11T11:21:14.123011963Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -738,7 +772,7 @@ entries:
     version: 8.1.3-rc.22
   - apiVersion: v2
     appVersion: 8.1.3-rc.21
-    created: "2026-12-09T06:57:58.145495731Z"
+    created: "2026-12-11T11:21:14.116680116Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -771,7 +805,7 @@ entries:
     version: 8.1.3-rc.21
   - apiVersion: v2
     appVersion: 8.1.3-rc.20
-    created: "2026-12-09T06:57:58.138990818Z"
+    created: "2026-12-11T11:21:14.10803558Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -804,7 +838,7 @@ entries:
     version: 8.1.3-rc.20
   - apiVersion: v2
     appVersion: 8.1.3-rc.19
-    created: "2026-12-09T06:57:58.117565879Z"
+    created: "2026-12-11T11:21:14.084736368Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -837,7 +871,7 @@ entries:
     version: 8.1.3-rc.19
   - apiVersion: v2
     appVersion: 8.1.3-rc.18
-    created: "2026-12-09T06:57:58.111269678Z"
+    created: "2026-12-11T11:21:14.078295188Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -870,7 +904,7 @@ entries:
     version: 8.1.3-rc.18
   - apiVersion: v2
     appVersion: 8.1.3-rc.17
-    created: "2026-12-09T06:57:58.105307253Z"
+    created: "2026-12-11T11:21:14.068229554Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -903,7 +937,7 @@ entries:
     version: 8.1.3-rc.17
   - apiVersion: v2
     appVersion: 8.1.3-rc.16
-    created: "2026-12-09T06:57:58.098820149Z"
+    created: "2026-12-11T11:21:14.059845854Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -936,7 +970,7 @@ entries:
     version: 8.1.3-rc.16
   - apiVersion: v2
     appVersion: 8.1.3-rc.15
-    created: "2026-12-09T06:57:58.092318155Z"
+    created: "2026-12-11T11:21:14.051659489Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -969,7 +1003,7 @@ entries:
     version: 8.1.3-rc.15
   - apiVersion: v2
     appVersion: 8.1.3-rc.14
-    created: "2026-12-09T06:57:58.086556323Z"
+    created: "2026-12-11T11:21:14.044965703Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1002,7 +1036,7 @@ entries:
     version: 8.1.3-rc.14
   - apiVersion: v2
     appVersion: 8.1.3-rc.13
-    created: "2026-12-09T06:57:58.080660287Z"
+    created: "2026-12-11T11:21:14.037531162Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1035,7 +1069,7 @@ entries:
     version: 8.1.3-rc.13
   - apiVersion: v2
     appVersion: 8.1.3-rc.12
-    created: "2026-12-09T06:57:58.07460477Z"
+    created: "2026-12-11T11:21:14.028492239Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1068,7 +1102,7 @@ entries:
     version: 8.1.3-rc.12
   - apiVersion: v2
     appVersion: 8.1.3-rc.11
-    created: "2026-12-09T06:57:58.068514093Z"
+    created: "2026-12-11T11:21:14.0211008Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1101,7 +1135,7 @@ entries:
     version: 8.1.3-rc.11
   - apiVersion: v2
     appVersion: 8.1.3-rc.10
-    created: "2026-12-09T06:57:58.062055099Z"
+    created: "2026-12-11T11:21:14.014052467Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1134,7 +1168,7 @@ entries:
     version: 8.1.3-rc.10
   - apiVersion: v2
     appVersion: 8.1.3-rc.9
-    created: "2026-12-09T06:57:58.217532389Z"
+    created: "2026-12-11T11:21:14.193550672Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1167,7 +1201,7 @@ entries:
     version: 8.1.3-rc.9
   - apiVersion: v2
     appVersion: 8.1.3-rc.8
-    created: "2026-12-09T06:57:58.211577364Z"
+    created: "2026-12-11T11:21:14.186376197Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1200,7 +1234,7 @@ entries:
     version: 8.1.3-rc.8
   - apiVersion: v2
     appVersion: 8.1.3-rc.7
-    created: "2026-12-09T06:57:58.206048954Z"
+    created: "2026-12-11T11:21:14.179967707Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1233,7 +1267,7 @@ entries:
     version: 8.1.3-rc.7
   - apiVersion: v2
     appVersion: 8.1.3-rc.6
-    created: "2026-12-09T06:57:58.199730303Z"
+    created: "2026-12-11T11:21:14.172961275Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1266,7 +1300,7 @@ entries:
     version: 8.1.3-rc.6
   - apiVersion: v2
     appVersion: 8.1.3-rc.5
-    created: "2026-12-09T06:57:58.193141898Z"
+    created: "2026-12-11T11:21:14.167587226Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1299,7 +1333,7 @@ entries:
     version: 8.1.3-rc.5
   - apiVersion: v2
     appVersion: 8.1.3-rc.4
-    created: "2026-12-09T06:57:58.186728065Z"
+    created: "2026-12-11T11:21:14.160323789Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1332,7 +1366,7 @@ entries:
     version: 8.1.3-rc.4
   - apiVersion: v2
     appVersion: 8.1.3-rc.3
-    created: "2026-12-09T06:57:58.181167255Z"
+    created: "2026-12-11T11:21:14.153306967Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1370,7 +1404,7 @@ entries:
     version: 8.1.3-rc.3
   - apiVersion: v2
     appVersion: 8.1.3-rc.2
-    created: "2026-12-09T06:57:58.13220632Z"
+    created: "2026-12-11T11:21:14.10058356Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1408,7 +1442,7 @@ entries:
     version: 8.1.3-rc.2
   - apiVersion: v2
     appVersion: 8.1.3-rc.1
-    created: "2026-12-09T06:57:58.055672428Z"
+    created: "2026-12-11T11:21:14.007928752Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1446,7 +1480,7 @@ entries:
     version: 8.1.3-rc.1
   - apiVersion: v2
     appVersion: 8.1.2
-    created: "2026-12-09T06:57:58.042545309Z"
+    created: "2026-12-11T11:21:13.994185584Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1484,7 +1518,7 @@ entries:
     version: 8.1.2
   - apiVersion: v2
     appVersion: 8.1.1-rc.1
-    created: "2026-12-09T06:57:58.028566907Z"
+    created: "2026-12-11T11:21:13.979109809Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1522,7 +1556,7 @@ entries:
     version: 8.1.1-rc.1
   - apiVersion: v2
     appVersion: 8.1.0-rc.26
-    created: "2026-12-09T06:57:57.919982193Z"
+    created: "2026-12-11T11:21:13.853425234Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1560,7 +1594,7 @@ entries:
     version: 8.1.0-rc.26
   - apiVersion: v2
     appVersion: 8.1.0-rc.24
-    created: "2026-12-09T06:57:57.905884429Z"
+    created: "2026-12-11T11:21:13.838815357Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1598,7 +1632,7 @@ entries:
     version: 8.1.0-rc.24
   - apiVersion: v2
     appVersion: 8.1.0-rc.23
-    created: "2026-12-09T06:57:57.891022105Z"
+    created: "2026-12-11T11:21:13.824408276Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1636,7 +1670,7 @@ entries:
     version: 8.1.0-rc.23
   - apiVersion: v2
     appVersion: 8.1.0-rc.22
-    created: "2026-12-09T06:57:57.877332468Z"
+    created: "2026-12-11T11:21:13.808872231Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1674,7 +1708,7 @@ entries:
     version: 8.1.0-rc.22
   - apiVersion: v2
     appVersion: 8.1.0-rc.21
-    created: "2026-12-09T06:57:57.862805549Z"
+    created: "2026-12-11T11:21:13.793182773Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1712,7 +1746,7 @@ entries:
     version: 8.1.0-rc.21
   - apiVersion: v2
     appVersion: 8.1.0-rc.20
-    created: "2026-12-09T06:57:57.848984919Z"
+    created: "2026-12-11T11:21:13.778779982Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1750,7 +1784,7 @@ entries:
     version: 8.1.0-rc.20
   - apiVersion: v2
     appVersion: 8.1.0-rc.19
-    created: "2026-12-09T06:57:57.82334674Z"
+    created: "2026-12-11T11:21:13.750161252Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1788,7 +1822,7 @@ entries:
     version: 8.1.0-rc.19
   - apiVersion: v2
     appVersion: 8.1.0-rc.18
-    created: "2026-12-09T06:57:57.810991223Z"
+    created: "2026-12-11T11:21:13.734158218Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1826,7 +1860,7 @@ entries:
     version: 8.1.0-rc.18
   - apiVersion: v2
     appVersion: 8.1.0-rc.17
-    created: "2026-12-09T06:57:57.796874819Z"
+    created: "2026-12-11T11:21:13.71846039Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1864,7 +1898,7 @@ entries:
     version: 8.1.0-rc.17
   - apiVersion: v2
     appVersion: 8.1.0-rc.16
-    created: "2026-12-09T06:57:57.782469842Z"
+    created: "2026-12-11T11:21:13.704508418Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1902,7 +1936,7 @@ entries:
     version: 8.1.0-rc.16
   - apiVersion: v2
     appVersion: 8.1.0-rc.15
-    created: "2026-12-09T06:57:57.768384428Z"
+    created: "2026-12-11T11:21:13.688816039Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1940,7 +1974,7 @@ entries:
     version: 8.1.0-rc.15
   - apiVersion: v2
     appVersion: 8.1.0-rc.14
-    created: "2026-12-09T06:57:57.755470052Z"
+    created: "2026-12-11T11:21:13.671016419Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -1978,7 +2012,7 @@ entries:
     version: 8.1.0-rc.14
   - apiVersion: v2
     appVersion: 8.1.0-rc.13
-    created: "2026-12-09T06:57:57.740255794Z"
+    created: "2026-12-11T11:21:13.655957224Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2016,7 +2050,7 @@ entries:
     version: 8.1.0-rc.13
   - apiVersion: v2
     appVersion: 8.1.0-rc.12
-    created: "2026-12-09T06:57:57.726309812Z"
+    created: "2026-12-11T11:21:13.641266856Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2054,7 +2088,7 @@ entries:
     version: 8.1.0-rc.12
   - apiVersion: v2
     appVersion: 8.1.0-rc.11
-    created: "2026-12-09T06:57:57.712804628Z"
+    created: "2026-12-11T11:21:13.625384495Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2092,7 +2126,7 @@ entries:
     version: 8.1.0-rc.11
   - apiVersion: v2
     appVersion: 8.1.0-rc.10
-    created: "2026-12-09T06:57:57.698707035Z"
+    created: "2026-12-11T11:21:13.611014964Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2130,7 +2164,7 @@ entries:
     version: 8.1.0-rc.10
   - apiVersion: v2
     appVersion: 8.1.0-rc.9
-    created: "2026-12-09T06:57:58.013340338Z"
+    created: "2026-12-11T11:21:13.964791039Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2168,7 +2202,7 @@ entries:
     version: 8.1.0-rc.9
   - apiVersion: v2
     appVersion: 8.1.0-rc.8
-    created: "2026-12-09T06:57:58.000831428Z"
+    created: "2026-12-11T11:21:13.948599751Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2206,7 +2240,7 @@ entries:
     version: 8.1.0-rc.8
   - apiVersion: v2
     appVersion: 8.1.0-rc.7
-    created: "2026-12-09T06:57:57.987749979Z"
+    created: "2026-12-11T11:21:13.933410434Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2244,7 +2278,7 @@ entries:
     version: 8.1.0-rc.7
   - apiVersion: v2
     appVersion: 8.1.0-rc.6
-    created: "2026-12-09T06:57:57.974969855Z"
+    created: "2026-12-11T11:21:13.91592614Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2282,7 +2316,7 @@ entries:
     version: 8.1.0-rc.6
   - apiVersion: v2
     appVersion: 8.1.0-rc.5
-    created: "2026-12-09T06:57:57.961561222Z"
+    created: "2026-12-11T11:21:13.898926145Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2320,7 +2354,7 @@ entries:
     version: 8.1.0-rc.5
   - apiVersion: v2
     appVersion: 8.1.0-rc.4
-    created: "2026-12-09T06:57:57.947043812Z"
+    created: "2026-12-11T11:21:13.88437518Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2358,7 +2392,7 @@ entries:
     version: 8.1.0-rc.4
   - apiVersion: v2
     appVersion: 8.1.0-rc.3
-    created: "2026-12-09T06:57:57.933089782Z"
+    created: "2026-12-11T11:21:13.867699383Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2396,7 +2430,7 @@ entries:
     version: 8.1.0-rc.3
   - apiVersion: v2
     appVersion: 8.1.0-rc.2
-    created: "2026-12-09T06:57:57.836402128Z"
+    created: "2026-12-11T11:21:13.765039924Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2434,7 +2468,7 @@ entries:
     version: 8.1.0-rc.2
   - apiVersion: v2
     appVersion: 8.1.0-rc.1
-    created: "2026-12-09T06:57:57.684765754Z"
+    created: "2026-12-11T11:21:13.59553165Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2472,7 +2506,7 @@ entries:
     version: 8.1.0-rc.1
   - apiVersion: v2
     appVersion: 8.0.9
-    created: "2026-12-09T06:57:57.671548043Z"
+    created: "2026-12-11T11:21:13.578393744Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2510,7 +2544,7 @@ entries:
     version: 8.0.9
   - apiVersion: v2
     appVersion: 8.0.9-rc.28
-    created: "2026-12-09T06:57:57.564724314Z"
+    created: "2026-12-11T11:21:13.458957894Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2548,7 +2582,7 @@ entries:
     version: 8.0.9-rc.28
   - apiVersion: v2
     appVersion: 8.0.9-rc.27
-    created: "2026-12-09T06:57:57.551460573Z"
+    created: "2026-12-11T11:21:13.442571513Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2586,7 +2620,7 @@ entries:
     version: 8.0.9-rc.27
   - apiVersion: v2
     appVersion: 8.0.9-rc.26
-    created: "2026-12-09T06:57:57.538979093Z"
+    created: "2026-12-11T11:21:13.427932136Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2624,7 +2658,7 @@ entries:
     version: 8.0.9-rc.26
   - apiVersion: v2
     appVersion: 8.0.9-rc.25
-    created: "2026-12-09T06:57:57.526445903Z"
+    created: "2026-12-11T11:21:13.413411132Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2662,7 +2696,7 @@ entries:
     version: 8.0.9-rc.25
   - apiVersion: v2
     appVersion: 8.0.9-rc.23
-    created: "2026-12-09T06:57:57.512897648Z"
+    created: "2026-12-11T11:21:13.397409897Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2700,7 +2734,7 @@ entries:
     version: 8.0.9-rc.23
   - apiVersion: v2
     appVersion: 8.0.9-rc.22
-    created: "2026-12-09T06:57:57.500255985Z"
+    created: "2026-12-11T11:21:13.38416615Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2738,7 +2772,7 @@ entries:
     version: 8.0.9-rc.22
   - apiVersion: v2
     appVersion: 8.0.9-rc.21
-    created: "2026-12-09T06:57:57.487609723Z"
+    created: "2026-12-11T11:21:13.367002741Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2776,7 +2810,7 @@ entries:
     version: 8.0.9-rc.21
   - apiVersion: v2
     appVersion: 8.0.9-rc.20
-    created: "2026-12-09T06:57:57.475183955Z"
+    created: "2026-12-11T11:21:13.352364765Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2814,7 +2848,7 @@ entries:
     version: 8.0.9-rc.20
   - apiVersion: v2
     appVersion: 8.0.9-rc.19
-    created: "2026-12-09T06:57:57.449279751Z"
+    created: "2026-12-11T11:21:13.323689705Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2852,7 +2886,7 @@ entries:
     version: 8.0.9-rc.19
   - apiVersion: v2
     appVersion: 8.0.9-rc.18
-    created: "2026-12-09T06:57:57.435489662Z"
+    created: "2026-12-11T11:21:13.308257382Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2890,7 +2924,7 @@ entries:
     version: 8.0.9-rc.18
   - apiVersion: v2
     appVersion: 8.0.9-rc.17
-    created: "2026-12-09T06:57:57.422495945Z"
+    created: "2026-12-11T11:21:13.292558584Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2928,7 +2962,7 @@ entries:
     version: 8.0.9-rc.17
   - apiVersion: v2
     appVersion: 8.0.9-rc.16
-    created: "2026-12-09T06:57:57.408547424Z"
+    created: "2026-12-11T11:21:13.278255104Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -2966,7 +3000,7 @@ entries:
     version: 8.0.9-rc.16
   - apiVersion: v2
     appVersion: 8.0.9-rc.15
-    created: "2026-12-09T06:57:57.395004199Z"
+    created: "2026-12-11T11:21:13.264895493Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3004,7 +3038,7 @@ entries:
     version: 8.0.9-rc.15
   - apiVersion: v2
     appVersion: 8.0.9-rc.14
-    created: "2026-12-09T06:57:57.382256615Z"
+    created: "2026-12-11T11:21:13.250487332Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3042,7 +3076,7 @@ entries:
     version: 8.0.9-rc.14
   - apiVersion: v2
     appVersion: 8.0.9-rc.13
-    created: "2026-12-09T06:57:57.369310289Z"
+    created: "2026-12-11T11:21:13.236230983Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3080,7 +3114,7 @@ entries:
     version: 8.0.9-rc.13
   - apiVersion: v2
     appVersion: 8.0.9-rc.12
-    created: "2026-12-09T06:57:57.356819439Z"
+    created: "2026-12-11T11:21:13.221156348Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3118,7 +3152,7 @@ entries:
     version: 8.0.9-rc.12
   - apiVersion: v2
     appVersion: 8.0.9-rc.11
-    created: "2026-12-09T06:57:57.343409976Z"
+    created: "2026-12-11T11:21:13.206003661Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3156,7 +3190,7 @@ entries:
     version: 8.0.9-rc.11
   - apiVersion: v2
     appVersion: 8.0.9-rc.10
-    created: "2026-12-09T06:57:57.330163575Z"
+    created: "2026-12-11T11:21:13.191427595Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3194,7 +3228,7 @@ entries:
     version: 8.0.9-rc.10
   - apiVersion: v2
     appVersion: 8.0.9-rc.9
-    created: "2026-12-09T06:57:57.658212451Z"
+    created: "2026-12-11T11:21:13.562797348Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3232,7 +3266,7 @@ entries:
     version: 8.0.9-rc.9
   - apiVersion: v2
     appVersion: 8.0.9-rc.8
-    created: "2026-12-09T06:57:57.644495864Z"
+    created: "2026-12-11T11:21:13.546304723Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3270,7 +3304,7 @@ entries:
     version: 8.0.9-rc.8
   - apiVersion: v2
     appVersion: 8.0.9-rc.7
-    created: "2026-12-09T06:57:57.631362385Z"
+    created: "2026-12-11T11:21:13.532516564Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3308,7 +3342,7 @@ entries:
     version: 8.0.9-rc.7
   - apiVersion: v2
     appVersion: 8.0.9-rc.6
-    created: "2026-12-09T06:57:57.618392878Z"
+    created: "2026-12-11T11:21:13.518398028Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3346,7 +3380,7 @@ entries:
     version: 8.0.9-rc.6
   - apiVersion: v2
     appVersion: 8.0.9-rc.5
-    created: "2026-12-09T06:57:57.605102566Z"
+    created: "2026-12-11T11:21:13.50366785Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3384,7 +3418,7 @@ entries:
     version: 8.0.9-rc.5
   - apiVersion: v2
     appVersion: 8.0.9-rc.4
-    created: "2026-12-09T06:57:57.591641102Z"
+    created: "2026-12-11T11:21:13.490804829Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3422,7 +3456,7 @@ entries:
     version: 8.0.9-rc.4
   - apiVersion: v2
     appVersion: 8.0.9-rc.3
-    created: "2026-12-09T06:57:57.578247719Z"
+    created: "2026-12-11T11:21:13.474301224Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3460,7 +3494,7 @@ entries:
     version: 8.0.9-rc.3
   - apiVersion: v2
     appVersion: 8.0.9-rc.2
-    created: "2026-12-09T06:57:57.461810821Z"
+    created: "2026-12-11T11:21:13.33827814Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3498,7 +3532,7 @@ entries:
     version: 8.0.9-rc.2
   - apiVersion: v2
     appVersion: 8.0.9-rc.1
-    created: "2026-12-09T06:57:57.317787617Z"
+    created: "2026-12-11T11:21:13.173049903Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3536,7 +3570,7 @@ entries:
     version: 8.0.9-rc.1
   - apiVersion: v2
     appVersion: 8.0.8
-    created: "2026-12-09T06:57:57.304624517Z"
+    created: "2026-12-11T11:21:13.159982959Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3574,7 +3608,7 @@ entries:
     version: 8.0.8
   - apiVersion: v2
     appVersion: 8.0.8-rc.14
-    created: "2026-12-09T06:57:57.188107648Z"
+    created: "2026-12-11T11:21:13.021713868Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3612,7 +3646,7 @@ entries:
     version: 8.0.8-rc.14
   - apiVersion: v2
     appVersion: 8.0.8-rc.13
-    created: "2026-12-09T06:57:57.176199747Z"
+    created: "2026-12-11T11:21:13.007278236Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3650,7 +3684,7 @@ entries:
     version: 8.0.8-rc.13
   - apiVersion: v2
     appVersion: 8.0.8-rc.12
-    created: "2026-12-09T06:57:57.163588135Z"
+    created: "2026-12-11T11:21:12.993708041Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3688,7 +3722,7 @@ entries:
     version: 8.0.8-rc.12
   - apiVersion: v2
     appVersion: 8.0.8-rc.11
-    created: "2026-12-09T06:57:57.151489431Z"
+    created: "2026-12-11T11:21:12.981438513Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3726,7 +3760,7 @@ entries:
     version: 8.0.8-rc.11
   - apiVersion: v2
     appVersion: 8.0.8-rc.10
-    created: "2026-12-09T06:57:57.138407342Z"
+    created: "2026-12-11T11:21:12.965945119Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3764,7 +3798,7 @@ entries:
     version: 8.0.8-rc.10
   - apiVersion: v2
     appVersion: 8.0.8-rc.9
-    created: "2026-12-09T06:57:57.291233034Z"
+    created: "2026-12-11T11:21:13.14224517Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3802,7 +3836,7 @@ entries:
     version: 8.0.8-rc.9
   - apiVersion: v2
     appVersion: 8.0.8-rc.8
-    created: "2026-12-09T06:57:57.27919191Z"
+    created: "2026-12-11T11:21:13.128606744Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3840,7 +3874,7 @@ entries:
     version: 8.0.8-rc.8
   - apiVersion: v2
     appVersion: 8.0.8-rc.7
-    created: "2026-12-09T06:57:57.266283944Z"
+    created: "2026-12-11T11:21:13.115392725Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3878,7 +3912,7 @@ entries:
     version: 8.0.8-rc.7
   - apiVersion: v2
     appVersion: 8.0.8-rc.6
-    created: "2026-12-09T06:57:57.253543971Z"
+    created: "2026-12-11T11:21:13.098448402Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3916,7 +3950,7 @@ entries:
     version: 8.0.8-rc.6
   - apiVersion: v2
     appVersion: 8.0.8-rc.5
-    created: "2026-12-09T06:57:57.240065897Z"
+    created: "2026-12-11T11:21:13.083710884Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3954,7 +3988,7 @@ entries:
     version: 8.0.8-rc.5
   - apiVersion: v2
     appVersion: 8.0.8-rc.4
-    created: "2026-12-09T06:57:57.226698164Z"
+    created: "2026-12-11T11:21:13.068587297Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -3992,7 +4026,7 @@ entries:
     version: 8.0.8-rc.4
   - apiVersion: v2
     appVersion: 8.0.8-rc.3
-    created: "2026-12-09T06:57:57.214260315Z"
+    created: "2026-12-11T11:21:13.055068604Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4030,7 +4064,7 @@ entries:
     version: 8.0.8-rc.3
   - apiVersion: v2
     appVersion: 8.0.8-rc.2
-    created: "2026-12-09T06:57:57.201206997Z"
+    created: "2026-12-11T11:21:13.041108461Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4068,7 +4102,7 @@ entries:
     version: 8.0.8-rc.2
   - apiVersion: v2
     appVersion: 8.0.8-rc.1
-    created: "2026-12-09T06:57:57.124962139Z"
+    created: "2026-12-11T11:21:12.950260531Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4106,7 +4140,7 @@ entries:
     version: 8.0.8-rc.1
   - apiVersion: v2
     appVersion: 8.0.7
-    created: "2026-12-09T06:57:57.111989372Z"
+    created: "2026-12-11T11:21:12.935818019Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4144,7 +4178,7 @@ entries:
     version: 8.0.7
   - apiVersion: v2
     appVersion: 8.0.7-rc.27
-    created: "2026-12-09T06:57:57.010264506Z"
+    created: "2026-12-11T11:21:12.823599886Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4182,7 +4216,7 @@ entries:
     version: 8.0.7-rc.27
   - apiVersion: v2
     appVersion: 8.0.7-rc.26
-    created: "2026-12-09T06:57:56.998256803Z"
+    created: "2026-12-11T11:21:12.80746717Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4220,7 +4254,7 @@ entries:
     version: 8.0.7-rc.26
   - apiVersion: v2
     appVersion: 8.0.7-rc.25
-    created: "2026-12-09T06:57:56.986069968Z"
+    created: "2026-12-11T11:21:12.79271355Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4258,7 +4292,7 @@ entries:
     version: 8.0.7-rc.25
   - apiVersion: v2
     appVersion: 8.0.7-rc.24
-    created: "2026-12-09T06:57:56.974266777Z"
+    created: "2026-12-11T11:21:12.771636574Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4296,7 +4330,7 @@ entries:
     version: 8.0.7-rc.24
   - apiVersion: v2
     appVersion: 8.0.7-rc.23
-    created: "2026-12-09T06:57:56.961734497Z"
+    created: "2026-12-11T11:21:12.756106179Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4334,7 +4368,7 @@ entries:
     version: 8.0.7-rc.23
   - apiVersion: v2
     appVersion: 8.0.7-rc.22
-    created: "2026-12-09T06:57:56.949942127Z"
+    created: "2026-12-11T11:21:12.742139826Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4372,7 +4406,7 @@ entries:
     version: 8.0.7-rc.22
   - apiVersion: v2
     appVersion: 8.0.7-rc.21
-    created: "2026-12-09T06:57:56.936687116Z"
+    created: "2026-12-11T11:21:12.726823246Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4410,7 +4444,7 @@ entries:
     version: 8.0.7-rc.21
   - apiVersion: v2
     appVersion: 8.0.7-rc.20
-    created: "2026-12-09T06:57:56.922948768Z"
+    created: "2026-12-11T11:21:12.712427785Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4448,7 +4482,7 @@ entries:
     version: 8.0.7-rc.20
   - apiVersion: v2
     appVersion: 8.0.7-rc.19
-    created: "2026-12-09T06:57:56.897594253Z"
+    created: "2026-12-11T11:21:12.682668292Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4486,7 +4520,7 @@ entries:
     version: 8.0.7-rc.19
   - apiVersion: v2
     appVersion: 8.0.7-rc.18
-    created: "2026-12-09T06:57:56.885692181Z"
+    created: "2026-12-11T11:21:12.669141038Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4524,7 +4558,7 @@ entries:
     version: 8.0.7-rc.18
   - apiVersion: v2
     appVersion: 8.0.7-rc.17
-    created: "2026-12-09T06:57:56.872832996Z"
+    created: "2026-12-11T11:21:12.654673405Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4562,7 +4596,7 @@ entries:
     version: 8.0.7-rc.17
   - apiVersion: v2
     appVersion: 8.0.7-rc.16
-    created: "2026-12-09T06:57:56.859829529Z"
+    created: "2026-12-11T11:21:12.640259363Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4600,7 +4634,7 @@ entries:
     version: 8.0.7-rc.16
   - apiVersion: v2
     appVersion: 8.0.7-rc.14
-    created: "2026-12-09T06:57:56.846506047Z"
+    created: "2026-12-11T11:21:12.623895551Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4638,7 +4672,7 @@ entries:
     version: 8.0.7-rc.14
   - apiVersion: v2
     appVersion: 8.0.7-rc.13
-    created: "2026-12-09T06:57:56.833064313Z"
+    created: "2026-12-11T11:21:12.606629552Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4676,7 +4710,7 @@ entries:
     version: 8.0.7-rc.13
   - apiVersion: v2
     appVersion: 8.0.7-rc.12
-    created: "2026-12-09T06:57:56.820303399Z"
+    created: "2026-12-11T11:21:12.59170399Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4714,7 +4748,7 @@ entries:
     version: 8.0.7-rc.12
   - apiVersion: v2
     appVersion: 8.0.7-rc.11
-    created: "2026-12-09T06:57:56.807579846Z"
+    created: "2026-12-11T11:21:12.574836458Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4752,7 +4786,7 @@ entries:
     version: 8.0.7-rc.11
   - apiVersion: v2
     appVersion: 8.0.7-rc.10
-    created: "2026-12-09T06:57:56.793806948Z"
+    created: "2026-12-11T11:21:12.558566378Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4790,7 +4824,7 @@ entries:
     version: 8.0.7-rc.10
   - apiVersion: v2
     appVersion: 8.0.7-rc.9
-    created: "2026-12-09T06:57:57.098166243Z"
+    created: "2026-12-11T11:21:12.921986219Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4828,7 +4862,7 @@ entries:
     version: 8.0.7-rc.9
   - apiVersion: v2
     appVersion: 8.0.7-rc.8
-    created: "2026-12-09T06:57:57.085434129Z"
+    created: "2026-12-11T11:21:12.907377292Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4866,7 +4900,7 @@ entries:
     version: 8.0.7-rc.8
   - apiVersion: v2
     appVersion: 8.0.7-rc.7
-    created: "2026-12-09T06:57:57.071999076Z"
+    created: "2026-12-11T11:21:12.894271797Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4904,7 +4938,7 @@ entries:
     version: 8.0.7-rc.7
   - apiVersion: v2
     appVersion: 8.0.7-rc.6
-    created: "2026-12-09T06:57:57.059544426Z"
+    created: "2026-12-11T11:21:12.880989029Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4942,7 +4976,7 @@ entries:
     version: 8.0.7-rc.6
   - apiVersion: v2
     appVersion: 8.0.7-rc.5
-    created: "2026-12-09T06:57:57.047504512Z"
+    created: "2026-12-11T11:21:12.866715639Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -4980,7 +5014,7 @@ entries:
     version: 8.0.7-rc.5
   - apiVersion: v2
     appVersion: 8.0.7-rc.4
-    created: "2026-12-09T06:57:57.035349428Z"
+    created: "2026-12-11T11:21:12.851765577Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5018,7 +5052,7 @@ entries:
     version: 8.0.7-rc.4
   - apiVersion: v2
     appVersion: 8.0.7-rc.3
-    created: "2026-12-09T06:57:57.022440992Z"
+    created: "2026-12-11T11:21:12.837377885Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5056,7 +5090,7 @@ entries:
     version: 8.0.7-rc.3
   - apiVersion: v2
     appVersion: 8.0.7-rc.2
-    created: "2026-12-09T06:57:56.909735767Z"
+    created: "2026-12-11T11:21:12.696992792Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5094,7 +5128,7 @@ entries:
     version: 8.0.7-rc.2
   - apiVersion: v2
     appVersion: 8.0.7-rc.1
-    created: "2026-12-09T06:57:56.781846855Z"
+    created: "2026-12-11T11:21:12.543139516Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5132,7 +5166,7 @@ entries:
     version: 8.0.7-rc.1
   - apiVersion: v2
     appVersion: 8.0.6
-    created: "2026-12-09T06:57:56.769364125Z"
+    created: "2026-12-11T11:21:12.524987328Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5170,7 +5204,7 @@ entries:
     version: 8.0.6
   - apiVersion: v2
     appVersion: 8.0.6-rc.4
-    created: "2026-12-09T06:57:56.757800499Z"
+    created: "2026-12-11T11:21:12.509315001Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5208,7 +5242,7 @@ entries:
     version: 8.0.6-rc.4
   - apiVersion: v2
     appVersion: 8.0.6-rc.3
-    created: "2026-12-09T06:57:56.745338609Z"
+    created: "2026-12-11T11:21:12.496022292Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5246,7 +5280,7 @@ entries:
     version: 8.0.6-rc.3
   - apiVersion: v2
     appVersion: 8.0.6-rc.2
-    created: "2026-12-09T06:57:56.732629606Z"
+    created: "2026-12-11T11:21:12.481710312Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5284,7 +5318,7 @@ entries:
     version: 8.0.6-rc.2
   - apiVersion: v2
     appVersion: 8.0.6-rc.1
-    created: "2026-12-09T06:57:56.718956519Z"
+    created: "2026-12-11T11:21:12.466277399Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5322,7 +5356,7 @@ entries:
     version: 8.0.6-rc.1
   - apiVersion: v2
     appVersion: 8.0.5
-    created: "2026-12-09T06:57:56.706305057Z"
+    created: "2026-12-11T11:21:12.450297145Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5360,7 +5394,7 @@ entries:
     version: 8.0.5
   - apiVersion: v2
     appVersion: 8.0.4
-    created: "2026-12-09T06:57:56.693289339Z"
+    created: "2026-12-11T11:21:12.43524227Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5398,7 +5432,7 @@ entries:
     version: 8.0.4
   - apiVersion: v2
     appVersion: 8.0.3
-    created: "2026-12-09T06:57:56.680506305Z"
+    created: "2026-12-11T11:21:12.417304978Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5436,7 +5470,7 @@ entries:
     version: 8.0.3
   - apiVersion: v2
     appVersion: 8.0.2
-    created: "2026-12-09T06:57:56.667825142Z"
+    created: "2026-12-11T11:21:12.398414824Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5474,7 +5508,7 @@ entries:
     version: 8.0.2
   - apiVersion: v2
     appVersion: 8.0.2-rc0
-    created: "2026-12-09T06:57:56.655278791Z"
+    created: "2026-12-11T11:21:12.384764788Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5512,7 +5546,7 @@ entries:
     version: 8.0.2-rc0
   - apiVersion: v2
     appVersion: 8.0.1
-    created: "2026-12-09T06:57:56.642375965Z"
+    created: "2026-12-11T11:21:12.371728564Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5550,7 +5584,7 @@ entries:
     version: 8.0.1
   - apiVersion: v2
     appVersion: 8.0.0
-    created: "2026-12-09T06:57:56.630280072Z"
+    created: "2026-12-11T11:21:12.357613298Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5588,7 +5622,7 @@ entries:
     version: 8.0.0
   - apiVersion: v2
     appVersion: 7.9.8
-    created: "2026-12-09T06:57:56.617200923Z"
+    created: "2026-12-11T11:21:12.342003732Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5626,7 +5660,7 @@ entries:
     version: 7.9.8
   - apiVersion: v2
     appVersion: 7.9.7
-    created: "2026-12-09T06:57:56.604086034Z"
+    created: "2026-12-11T11:21:12.326844265Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5664,7 +5698,7 @@ entries:
     version: 7.9.7
   - apiVersion: v2
     appVersion: 7.9.6
-    created: "2026-12-09T06:57:56.591105407Z"
+    created: "2026-12-11T11:21:12.312985644Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5702,7 +5736,7 @@ entries:
     version: 7.9.6
   - apiVersion: v2
     appVersion: 7.9.5
-    created: "2026-12-09T06:57:56.578008419Z"
+    created: "2026-12-11T11:21:12.297828068Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5740,7 +5774,7 @@ entries:
     version: 7.9.5
   - apiVersion: v2
     appVersion: 7.9.4
-    created: "2026-12-09T06:57:56.564151068Z"
+    created: "2026-12-11T11:21:12.283330033Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5778,7 +5812,7 @@ entries:
     version: 7.9.4
   - apiVersion: v2
     appVersion: 7.9.3
-    created: "2026-12-09T06:57:56.550677704Z"
+    created: "2026-12-11T11:21:12.269011333Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5816,7 +5850,7 @@ entries:
     version: 7.9.3
   - apiVersion: v2
     appVersion: 7.9.2
-    created: "2026-12-09T06:57:56.537072228Z"
+    created: "2026-12-11T11:21:12.255041221Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5854,7 +5888,7 @@ entries:
     version: 7.9.2
   - apiVersion: v2
     appVersion: 7.9.1
-    created: "2026-12-09T06:57:56.524188853Z"
+    created: "2026-12-11T11:21:12.239584747Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5892,7 +5926,7 @@ entries:
     version: 7.9.1
   - apiVersion: v2
     appVersion: 7.9.1-rc0
-    created: "2026-12-09T06:57:56.510553277Z"
+    created: "2026-12-11T11:21:12.225626165Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5930,7 +5964,7 @@ entries:
     version: 7.9.1-rc0
   - apiVersion: v2
     appVersion: 7.9.0
-    created: "2026-12-09T06:57:56.498275639Z"
+    created: "2026-12-11T11:21:12.208815335Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -5968,7 +6002,7 @@ entries:
     version: 7.9.0
   - apiVersion: v2
     appVersion: 7.9.0-rc0
-    created: "2026-12-09T06:57:56.485993952Z"
+    created: "2026-12-11T11:21:12.193664408Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6006,7 +6040,7 @@ entries:
     version: 7.9.0-rc0
   - apiVersion: v2
     appVersion: 7.8.9
-    created: "2026-12-09T06:57:56.473003885Z"
+    created: "2026-12-11T11:21:12.181114433Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6044,7 +6078,7 @@ entries:
     version: 7.8.9
   - apiVersion: v2
     appVersion: 7.8.8
-    created: "2026-12-09T06:57:56.459833295Z"
+    created: "2026-12-11T11:21:12.165164691Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6082,7 +6116,7 @@ entries:
     version: 7.8.8
   - apiVersion: v2
     appVersion: 7.8.7
-    created: "2026-12-09T06:57:56.446701396Z"
+    created: "2026-12-11T11:21:12.151231208Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6120,7 +6154,7 @@ entries:
     version: 7.8.7
   - apiVersion: v2
     appVersion: v7.8.7-rc4
-    created: "2026-12-09T06:57:58.426058133Z"
+    created: "2026-12-11T11:21:14.437897401Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6158,7 +6192,7 @@ entries:
     version: v7.8.7-rc4
   - apiVersion: v2
     appVersion: v7.8.7-rc3
-    created: "2026-12-09T06:57:58.412351286Z"
+    created: "2026-12-11T11:21:14.424223254Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6196,7 +6230,7 @@ entries:
     version: v7.8.7-rc3
   - apiVersion: v2
     appVersion: v7.8.7-rc2
-    created: "2026-12-09T06:57:58.400095119Z"
+    created: "2026-12-11T11:21:14.409794641Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6234,7 +6268,7 @@ entries:
     version: v7.8.7-rc2
   - apiVersion: v2
     appVersion: v7.8.7-rc1
-    created: "2026-12-09T06:57:58.387009801Z"
+    created: "2026-12-11T11:21:14.396285369Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6272,7 +6306,7 @@ entries:
     version: v7.8.7-rc1
   - apiVersion: v2
     appVersion: 7.8.6
-    created: "2026-12-09T06:57:56.433839521Z"
+    created: "2026-12-11T11:21:12.135485749Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6310,7 +6344,7 @@ entries:
     version: 7.8.6
   - apiVersion: v2
     appVersion: v7.8.6-rc1
-    created: "2026-12-09T06:57:58.374562751Z"
+    created: "2026-12-11T11:21:14.381487289Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6348,7 +6382,7 @@ entries:
     version: v7.8.6-rc1
   - apiVersion: v2
     appVersion: 7.8.6-rc0
-    created: "2026-12-09T06:57:56.422055762Z"
+    created: "2026-12-11T11:21:12.113400222Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6386,7 +6420,7 @@ entries:
     version: 7.8.6-rc0
   - apiVersion: v2
     appVersion: 7.8.5
-    created: "2026-12-09T06:57:56.409071524Z"
+    created: "2026-12-11T11:21:12.096875518Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6424,7 +6458,7 @@ entries:
     version: 7.8.5
   - apiVersion: v2
     appVersion: 7.8.5-rc0
-    created: "2026-12-09T06:57:56.396352981Z"
+    created: "2026-12-11T11:21:12.077212049Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6462,7 +6496,7 @@ entries:
     version: 7.8.5-rc0
   - apiVersion: v2
     appVersion: 7.8.4
-    created: "2026-12-09T06:57:56.38379461Z"
+    created: "2026-12-11T11:21:12.06342199Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6500,7 +6534,7 @@ entries:
     version: 7.8.4
   - apiVersion: v2
     appVersion: 7.8.3
-    created: "2026-12-09T06:57:56.370554869Z"
+    created: "2026-12-11T11:21:12.050198192Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6538,7 +6572,7 @@ entries:
     version: 7.8.3
   - apiVersion: v2
     appVersion: 7.8.2
-    created: "2026-12-09T06:57:56.358001828Z"
+    created: "2026-12-11T11:21:12.032198087Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6576,7 +6610,7 @@ entries:
     version: 7.8.2
   - apiVersion: v2
     appVersion: 7.8.1
-    created: "2026-12-09T06:57:56.344661626Z"
+    created: "2026-12-11T11:21:12.019568892Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6614,7 +6648,7 @@ entries:
     version: 7.8.1
   - apiVersion: v2
     appVersion: 7.8.0
-    created: "2026-12-09T06:57:56.333043659Z"
+    created: "2026-12-11T11:21:12.004567748Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6652,7 +6686,7 @@ entries:
     version: 7.8.0
   - apiVersion: v2
     appVersion: 7.8.0-rc1
-    created: "2026-12-09T06:57:56.320210334Z"
+    created: "2026-12-11T11:21:11.989437111Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6690,7 +6724,7 @@ entries:
     version: 7.8.0-rc1
   - apiVersion: v2
     appVersion: 7.7.9
-    created: "2026-12-09T06:57:56.307377979Z"
+    created: "2026-12-11T11:21:11.975376527Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6728,7 +6762,7 @@ entries:
     version: 7.7.9
   - apiVersion: v2
     appVersion: 7.7.8
-    created: "2026-12-09T06:57:56.295236544Z"
+    created: "2026-12-11T11:21:11.959073587Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6766,7 +6800,7 @@ entries:
     version: 7.7.8
   - apiVersion: v2
     appVersion: 7.7.8-rc2
-    created: "2026-12-09T06:57:56.281912532Z"
+    created: "2026-12-11T11:21:11.943281776Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6804,7 +6838,7 @@ entries:
     version: 7.7.8-rc2
   - apiVersion: v2
     appVersion: 7.7.8-rc1
-    created: "2026-12-09T06:57:56.2685424Z"
+    created: "2026-12-11T11:21:11.930216092Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6842,7 +6876,7 @@ entries:
     version: 7.7.8-rc1
   - apiVersion: v2
     appVersion: 7.7.7
-    created: "2026-12-09T06:57:56.256432145Z"
+    created: "2026-12-11T11:21:11.914747109Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6880,7 +6914,7 @@ entries:
     version: 7.7.7
   - apiVersion: v2
     appVersion: 7.7.6
-    created: "2026-12-09T06:57:56.243495129Z"
+    created: "2026-12-11T11:21:11.900046451Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6918,7 +6952,7 @@ entries:
     version: 7.7.6
   - apiVersion: v2
     appVersion: 7.7.5
-    created: "2026-12-09T06:57:56.230279838Z"
+    created: "2026-12-11T11:21:11.885640439Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6956,7 +6990,7 @@ entries:
     version: 7.7.5
   - apiVersion: v2
     appVersion: 7.7.4
-    created: "2026-12-09T06:57:56.217589735Z"
+    created: "2026-12-11T11:21:11.869647825Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -6994,7 +7028,7 @@ entries:
     version: 7.7.4
   - apiVersion: v2
     appVersion: 7.7.3
-    created: "2026-12-09T06:57:56.20611946Z"
+    created: "2026-12-11T11:21:11.857614892Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7032,7 +7066,7 @@ entries:
     version: 7.7.3
   - apiVersion: v2
     appVersion: 7.7.2
-    created: "2026-12-09T06:57:56.193656991Z"
+    created: "2026-12-11T11:21:11.84519138Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7070,7 +7104,7 @@ entries:
     version: 7.7.2
   - apiVersion: v2
     appVersion: 7.7.1
-    created: "2026-12-09T06:57:56.181931181Z"
+    created: "2026-12-11T11:21:11.832547154Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7108,7 +7142,7 @@ entries:
     version: 7.7.1
   - apiVersion: v2
     appVersion: 7.7.0
-    created: "2026-12-09T06:57:56.168438057Z"
+    created: "2026-12-11T11:21:11.82002147Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7146,7 +7180,7 @@ entries:
     version: 7.7.0
   - apiVersion: v2
     appVersion: 7.6.9
-    created: "2026-12-09T06:57:56.155661433Z"
+    created: "2026-12-11T11:21:11.807254721Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7184,7 +7218,7 @@ entries:
     version: 7.6.9
   - apiVersion: v2
     appVersion: 7.6.8
-    created: "2026-12-09T06:57:56.143334006Z"
+    created: "2026-12-11T11:21:11.795610425Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7222,7 +7256,7 @@ entries:
     version: 7.6.8
   - apiVersion: v2
     appVersion: 7.6.7
-    created: "2026-12-09T06:57:56.130565292Z"
+    created: "2026-12-11T11:21:11.782410368Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7260,7 +7294,7 @@ entries:
     version: 7.6.7
   - apiVersion: v2
     appVersion: 7.6.6
-    created: "2026-12-09T06:57:56.114981397Z"
+    created: "2026-12-11T11:21:11.767213221Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7298,7 +7332,7 @@ entries:
     version: 7.6.6
   - apiVersion: v2
     appVersion: 7.6.5
-    created: "2026-12-09T06:57:56.102155913Z"
+    created: "2026-12-11T11:21:11.75385536Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7336,7 +7370,7 @@ entries:
     version: 7.6.5
   - apiVersion: v2
     appVersion: 7.6.4
-    created: "2026-12-09T06:57:56.090437873Z"
+    created: "2026-12-11T11:21:11.738321565Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7374,7 +7408,7 @@ entries:
     version: 7.6.4
   - apiVersion: v2
     appVersion: 7.6.3
-    created: "2026-12-09T06:57:56.07836755Z"
+    created: "2026-12-11T11:21:11.724833352Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7412,7 +7446,7 @@ entries:
     version: 7.6.3
   - apiVersion: v2
     appVersion: 7.6.2
-    created: "2026-12-09T06:57:56.066166174Z"
+    created: "2026-12-11T11:21:11.71137588Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7450,7 +7484,7 @@ entries:
     version: 7.6.2
   - apiVersion: v2
     appVersion: 7.6.1
-    created: "2026-12-09T06:57:56.053716184Z"
+    created: "2026-12-11T11:21:11.69804928Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7488,7 +7522,7 @@ entries:
     version: 7.6.1
   - apiVersion: v2
     appVersion: 7.6.0
-    created: "2026-12-09T06:57:56.041343136Z"
+    created: "2026-12-11T11:21:11.684158489Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7526,7 +7560,7 @@ entries:
     version: 7.6.0
   - apiVersion: v2
     appVersion: 7.5.9
-    created: "2026-12-09T06:57:56.029380864Z"
+    created: "2026-12-11T11:21:11.667524961Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7564,7 +7598,7 @@ entries:
     version: 7.5.9
   - apiVersion: v2
     appVersion: 7.5.8
-    created: "2026-12-09T06:57:56.017206738Z"
+    created: "2026-12-11T11:21:11.653801943Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7602,7 +7636,7 @@ entries:
     version: 7.5.8
   - apiVersion: v2
     appVersion: 7.5.7
-    created: "2026-12-09T06:57:56.003934027Z"
+    created: "2026-12-11T11:21:11.639136927Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7640,7 +7674,7 @@ entries:
     version: 7.5.7
   - apiVersion: v2
     appVersion: 7.5.6
-    created: "2026-12-09T06:57:55.990832138Z"
+    created: "2026-12-11T11:21:11.620009429Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7678,7 +7712,7 @@ entries:
     version: 7.5.6
   - apiVersion: v2
     appVersion: 7.5.5
-    created: "2026-12-09T06:57:55.978277847Z"
+    created: "2026-12-11T11:21:11.602639977Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7716,7 +7750,7 @@ entries:
     version: 7.5.5
   - apiVersion: v2
     appVersion: 7.5.4
-    created: "2026-12-09T06:57:55.966190864Z"
+    created: "2026-12-11T11:21:11.590231106Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7754,7 +7788,7 @@ entries:
     version: 7.5.4
   - apiVersion: v2
     appVersion: 7.5.3
-    created: "2026-12-09T06:57:55.953623473Z"
+    created: "2026-12-11T11:21:11.577847665Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7792,7 +7826,7 @@ entries:
     version: 7.5.3
   - apiVersion: v2
     appVersion: 7.5.2
-    created: "2026-12-09T06:57:55.940869229Z"
+    created: "2026-12-11T11:21:11.564563196Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7830,7 +7864,7 @@ entries:
     version: 7.5.2
   - apiVersion: v2
     appVersion: 7.5.1
-    created: "2026-12-09T06:57:55.927669969Z"
+    created: "2026-12-11T11:21:11.551843318Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7868,7 +7902,7 @@ entries:
     version: 7.5.1
   - apiVersion: v2
     appVersion: 7.5.0
-    created: "2026-12-09T06:57:55.915945249Z"
+    created: "2026-12-11T11:21:11.538826445Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7906,7 +7940,7 @@ entries:
     version: 7.5.0
   - apiVersion: v2
     appVersion: 7.4.9
-    created: "2026-12-09T06:57:55.90349925Z"
+    created: "2026-12-11T11:21:11.525367403Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7944,7 +7978,7 @@ entries:
     version: 7.4.9
   - apiVersion: v2
     appVersion: 7.4.8
-    created: "2026-12-09T06:57:55.890416941Z"
+    created: "2026-12-11T11:21:11.51142954Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -7982,7 +8016,7 @@ entries:
     version: 7.4.8
   - apiVersion: v2
     appVersion: 7.4.7
-    created: "2026-12-09T06:57:55.878099285Z"
+    created: "2026-12-11T11:21:11.497233332Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8020,7 +8054,7 @@ entries:
     version: 7.4.7
   - apiVersion: v2
     appVersion: 7.4.6
-    created: "2026-12-09T06:57:55.866101951Z"
+    created: "2026-12-11T11:21:11.485920773Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8058,7 +8092,7 @@ entries:
     version: 7.4.6
   - apiVersion: v2
     appVersion: 7.4.5
-    created: "2026-12-09T06:57:55.853034453Z"
+    created: "2026-12-11T11:21:11.471503112Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8096,7 +8130,7 @@ entries:
     version: 7.4.5
   - apiVersion: v2
     appVersion: 7.4.4
-    created: "2026-12-09T06:57:55.839748532Z"
+    created: "2026-12-11T11:21:11.4566283Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8134,7 +8168,7 @@ entries:
     version: 7.4.4
   - apiVersion: v2
     appVersion: 7.4.3
-    created: "2026-12-09T06:57:55.827329292Z"
+    created: "2026-12-11T11:21:11.44278786Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8172,7 +8206,7 @@ entries:
     version: 7.4.3
   - apiVersion: v2
     appVersion: 7.4.2
-    created: "2026-12-09T06:57:55.815221369Z"
+    created: "2026-12-11T11:21:11.429613583Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8210,7 +8244,7 @@ entries:
     version: 7.4.2
   - apiVersion: v2
     appVersion: 7.4.1
-    created: "2026-12-09T06:57:55.803908525Z"
+    created: "2026-12-11T11:21:11.416802404Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8248,7 +8282,7 @@ entries:
     version: 7.4.1
   - apiVersion: v2
     appVersion: 7.4.0
-    created: "2026-12-09T06:57:55.792067435Z"
+    created: "2026-12-11T11:21:11.404160937Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8286,7 +8320,7 @@ entries:
     version: 7.4.0
   - apiVersion: v2
     appVersion: 7.3.9
-    created: "2026-12-09T06:57:55.77993336Z"
+    created: "2026-12-11T11:21:11.391800727Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8324,7 +8358,7 @@ entries:
     version: 7.3.9
   - apiVersion: v2
     appVersion: 7.3.8
-    created: "2026-12-09T06:57:55.768270781Z"
+    created: "2026-12-11T11:21:11.378042519Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8362,7 +8396,7 @@ entries:
     version: 7.3.8
   - apiVersion: v2
     appVersion: 7.3.7
-    created: "2026-12-09T06:57:55.755938954Z"
+    created: "2026-12-11T11:21:11.364978474Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8400,7 +8434,7 @@ entries:
     version: 7.3.7
   - apiVersion: v2
     appVersion: 7.3.6
-    created: "2026-12-09T06:57:55.743912711Z"
+    created: "2026-12-11T11:21:11.351361418Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8438,7 +8472,7 @@ entries:
     version: 7.3.6
   - apiVersion: v2
     appVersion: 7.3.5
-    created: "2026-12-09T06:57:55.731653774Z"
+    created: "2026-12-11T11:21:11.334073218Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8476,7 +8510,7 @@ entries:
     version: 7.3.5
   - apiVersion: v2
     appVersion: 7.3.4
-    created: "2026-12-09T06:57:55.720105298Z"
+    created: "2026-12-11T11:21:11.322155247Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8514,7 +8548,7 @@ entries:
     version: 7.3.4
   - apiVersion: v2
     appVersion: 7.3.3
-    created: "2026-12-09T06:57:55.707951152Z"
+    created: "2026-12-11T11:21:11.30895543Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8552,7 +8586,7 @@ entries:
     version: 7.3.3
   - apiVersion: v2
     appVersion: 7.3.2
-    created: "2026-12-09T06:57:55.696151883Z"
+    created: "2026-12-11T11:21:11.295827133Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8590,7 +8624,7 @@ entries:
     version: 7.3.2
   - apiVersion: v2
     appVersion: 7.3.1
-    created: "2026-12-09T06:57:55.683507531Z"
+    created: "2026-12-11T11:21:11.283125826Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8628,7 +8662,7 @@ entries:
     version: 7.3.1
   - apiVersion: v2
     appVersion: 7.3.0
-    created: "2026-12-09T06:57:55.67172909Z"
+    created: "2026-12-11T11:21:11.270397058Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8666,7 +8700,7 @@ entries:
     version: 7.3.0
   - apiVersion: v2
     appVersion: 7.2.9
-    created: "2026-12-09T06:57:55.659265232Z"
+    created: "2026-12-11T11:21:11.255921395Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8704,7 +8738,7 @@ entries:
     version: 7.2.9
   - apiVersion: v2
     appVersion: 7.2.8
-    created: "2026-12-09T06:57:55.647175097Z"
+    created: "2026-12-11T11:21:11.242936802Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8742,7 +8776,7 @@ entries:
     version: 7.2.8
   - apiVersion: v2
     appVersion: 7.2.7
-    created: "2026-12-09T06:57:55.634953341Z"
+    created: "2026-12-11T11:21:11.229577532Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8780,7 +8814,7 @@ entries:
     version: 7.2.7
   - apiVersion: v2
     appVersion: 7.2.6
-    created: "2026-12-09T06:57:55.623424665Z"
+    created: "2026-12-11T11:21:11.216462196Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8818,7 +8852,7 @@ entries:
     version: 7.2.6
   - apiVersion: v2
     appVersion: 7.2.5
-    created: "2026-12-09T06:57:55.611189028Z"
+    created: "2026-12-11T11:21:11.204149616Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8856,7 +8890,7 @@ entries:
     version: 7.2.5
   - apiVersion: v2
     appVersion: 7.2.4
-    created: "2026-12-09T06:57:55.599685813Z"
+    created: "2026-12-11T11:21:11.190637933Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8894,7 +8928,7 @@ entries:
     version: 7.2.4
   - apiVersion: v2
     appVersion: 7.2.3
-    created: "2026-12-09T06:57:55.58766937Z"
+    created: "2026-12-11T11:21:11.177424985Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8932,7 +8966,7 @@ entries:
     version: 7.2.3
   - apiVersion: v2
     appVersion: 7.2.2
-    created: "2026-12-09T06:57:55.574956206Z"
+    created: "2026-12-11T11:21:11.164812Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -8970,7 +9004,7 @@ entries:
     version: 7.2.2
   - apiVersion: v2
     appVersion: 7.2.1
-    created: "2026-12-09T06:57:55.563150647Z"
+    created: "2026-12-11T11:21:11.152296597Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9008,7 +9042,7 @@ entries:
     version: 7.2.1
   - apiVersion: v2
     appVersion: 7.2.0
-    created: "2026-12-09T06:57:55.55092138Z"
+    created: "2026-12-11T11:21:11.139184321Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9046,7 +9080,7 @@ entries:
     version: 7.2.0
   - apiVersion: v2
     appVersion: 7.1.9
-    created: "2026-12-09T06:57:55.53916063Z"
+    created: "2026-12-11T11:21:11.125842581Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9084,7 +9118,7 @@ entries:
     version: 7.1.9
   - apiVersion: v2
     appVersion: 7.1.8
-    created: "2026-12-09T06:57:55.527072207Z"
+    created: "2026-12-11T11:21:11.1134939Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9122,7 +9156,7 @@ entries:
     version: 7.1.8
   - apiVersion: v2
     appVersion: 7.1.7
-    created: "2026-12-09T06:57:55.515282986Z"
+    created: "2026-12-11T11:21:11.100730442Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9160,7 +9194,7 @@ entries:
     version: 7.1.7
   - apiVersion: v2
     appVersion: 7.1.6
-    created: "2026-12-09T06:57:55.50237757Z"
+    created: "2026-12-11T11:21:11.089047875Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9198,7 +9232,7 @@ entries:
     version: 7.1.6
   - apiVersion: v2
     appVersion: 7.1.5
-    created: "2026-12-09T06:57:55.490434699Z"
+    created: "2026-12-11T11:21:11.076787258Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9236,7 +9270,7 @@ entries:
     version: 7.1.5
   - apiVersion: v2
     appVersion: 7.1.4
-    created: "2026-12-09T06:57:55.478694339Z"
+    created: "2026-12-11T11:21:11.059460676Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9274,7 +9308,7 @@ entries:
     version: 7.1.4
   - apiVersion: v2
     appVersion: 7.1.3
-    created: "2026-12-09T06:57:55.466781748Z"
+    created: "2026-12-11T11:21:11.043004843Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9312,7 +9346,7 @@ entries:
     version: 7.1.3
   - apiVersion: v2
     appVersion: 7.1.2
-    created: "2026-12-09T06:57:55.454872786Z"
+    created: "2026-12-11T11:21:11.030494479Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9350,7 +9384,7 @@ entries:
     version: 7.1.2
   - apiVersion: v2
     appVersion: 7.1.1
-    created: "2026-12-09T06:57:55.443128077Z"
+    created: "2026-12-11T11:21:11.01619624Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9388,7 +9422,7 @@ entries:
     version: 7.1.1
   - apiVersion: v2
     appVersion: 7.1.0
-    created: "2026-12-09T06:57:55.43082304Z"
+    created: "2026-12-11T11:21:11.003540824Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9426,7 +9460,7 @@ entries:
     version: 7.1.0
   - apiVersion: v2
     appVersion: 7.0.9
-    created: "2026-12-09T06:57:55.419341394Z"
+    created: "2026-12-11T11:21:10.989983359Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9464,7 +9498,7 @@ entries:
     version: 7.0.9
   - apiVersion: v2
     appVersion: 7.0.8
-    created: "2026-12-09T06:57:55.408905114Z"
+    created: "2026-12-11T11:21:10.978310453Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9502,7 +9536,7 @@ entries:
     version: 7.0.8
   - apiVersion: v2
     appVersion: 7.0.7
-    created: "2026-12-09T06:57:55.397930086Z"
+    created: "2026-12-11T11:21:10.966151566Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9540,7 +9574,7 @@ entries:
     version: 7.0.7
   - apiVersion: v2
     appVersion: 7.0.6
-    created: "2026-12-09T06:57:55.388040013Z"
+    created: "2026-12-11T11:21:10.956141474Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9578,7 +9612,7 @@ entries:
     version: 7.0.6
   - apiVersion: v2
     appVersion: 7.0.5
-    created: "2026-12-09T06:57:55.377875137Z"
+    created: "2026-12-11T11:21:10.944368965Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9616,7 +9650,7 @@ entries:
     version: 7.0.5
   - apiVersion: v2
     appVersion: 7.0.4
-    created: "2026-12-09T06:57:55.368260139Z"
+    created: "2026-12-11T11:21:10.934001605Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9654,7 +9688,7 @@ entries:
     version: 7.0.4
   - apiVersion: v2
     appVersion: 7.0.3
-    created: "2026-12-09T06:57:55.357806288Z"
+    created: "2026-12-11T11:21:10.921861909Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9692,7 +9726,7 @@ entries:
     version: 7.0.3
   - apiVersion: v2
     appVersion: 7.0.2
-    created: "2026-12-09T06:57:55.346797599Z"
+    created: "2026-12-11T11:21:10.906918386Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9730,7 +9764,7 @@ entries:
     version: 7.0.2
   - apiVersion: v2
     appVersion: 7.0.1
-    created: "2026-12-09T06:57:55.336965318Z"
+    created: "2026-12-11T11:21:10.891139357Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9768,7 +9802,7 @@ entries:
     version: 7.0.1
   - apiVersion: v2
     appVersion: 7.0.0
-    created: "2026-12-09T06:57:55.327088005Z"
+    created: "2026-12-11T11:21:10.879830448Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9806,7 +9840,7 @@ entries:
     version: 7.0.0
   - apiVersion: v2
     appVersion: 6.9.9
-    created: "2026-12-09T06:57:55.317232143Z"
+    created: "2026-12-11T11:21:10.866562059Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9844,7 +9878,7 @@ entries:
     version: 6.9.9
   - apiVersion: v2
     appVersion: 6.9.8
-    created: "2026-12-09T06:57:55.306481078Z"
+    created: "2026-12-11T11:21:10.854921333Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9882,7 +9916,7 @@ entries:
     version: 6.9.8
   - apiVersion: v2
     appVersion: 6.9.7
-    created: "2026-12-09T06:57:55.295870405Z"
+    created: "2026-12-11T11:21:10.843255557Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9920,7 +9954,7 @@ entries:
     version: 6.9.7
   - apiVersion: v2
     appVersion: 6.9.6
-    created: "2026-12-09T06:57:55.285919822Z"
+    created: "2026-12-11T11:21:10.832571461Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9958,7 +9992,7 @@ entries:
     version: 6.9.6
   - apiVersion: v2
     appVersion: 6.9.5
-    created: "2026-12-09T06:57:55.275643514Z"
+    created: "2026-12-11T11:21:10.821356554Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -9996,7 +10030,7 @@ entries:
     version: 6.9.5
   - apiVersion: v2
     appVersion: 6.9.4
-    created: "2026-12-09T06:57:55.26496662Z"
+    created: "2026-12-11T11:21:10.809734589Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10034,7 +10068,7 @@ entries:
     version: 6.9.4
   - apiVersion: v2
     appVersion: 6.9.3
-    created: "2026-12-09T06:57:55.255074667Z"
+    created: "2026-12-11T11:21:10.798315807Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10072,7 +10106,7 @@ entries:
     version: 6.9.3
   - apiVersion: v2
     appVersion: 6.9.2
-    created: "2026-12-09T06:57:55.24485548Z"
+    created: "2026-12-11T11:21:10.785820084Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10110,7 +10144,7 @@ entries:
     version: 6.9.2
   - apiVersion: v2
     appVersion: 6.9.1
-    created: "2026-12-09T06:57:55.233869492Z"
+    created: "2026-12-11T11:21:10.774010825Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10148,7 +10182,7 @@ entries:
     version: 6.9.1
   - apiVersion: v2
     appVersion: 6.9.0
-    created: "2026-12-09T06:57:55.223697795Z"
+    created: "2026-12-11T11:21:10.762136245Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10186,7 +10220,7 @@ entries:
     version: 6.9.0
   - apiVersion: v2
     appVersion: 6.8.9
-    created: "2026-12-09T06:57:55.213076842Z"
+    created: "2026-12-11T11:21:10.751301965Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10224,7 +10258,7 @@ entries:
     version: 6.8.9
   - apiVersion: v2
     appVersion: 6.8.8
-    created: "2026-12-09T06:57:55.20249973Z"
+    created: "2026-12-11T11:21:10.737970534Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10262,7 +10296,7 @@ entries:
     version: 6.8.8
   - apiVersion: v2
     appVersion: 6.8.7
-    created: "2026-12-09T06:57:55.19277734Z"
+    created: "2026-12-11T11:21:10.726736257Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10300,7 +10334,7 @@ entries:
     version: 6.8.7
   - apiVersion: v2
     appVersion: 6.8.6
-    created: "2026-12-09T06:57:55.181454507Z"
+    created: "2026-12-11T11:21:10.716324806Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10338,7 +10372,7 @@ entries:
     version: 6.8.6
   - apiVersion: v2
     appVersion: 6.8.5
-    created: "2026-12-09T06:57:55.170679672Z"
+    created: "2026-12-11T11:21:10.704479457Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10376,7 +10410,7 @@ entries:
     version: 6.8.5
   - apiVersion: v2
     appVersion: 6.8.4
-    created: "2026-12-09T06:57:55.160921041Z"
+    created: "2026-12-11T11:21:10.691892422Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10414,7 +10448,7 @@ entries:
     version: 6.8.4
   - apiVersion: v2
     appVersion: 6.8.3
-    created: "2026-12-09T06:57:55.150099995Z"
+    created: "2026-12-11T11:21:10.680691265Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10452,7 +10486,7 @@ entries:
     version: 6.8.3
   - apiVersion: v2
     appVersion: 6.8.2
-    created: "2026-12-09T06:57:55.140168732Z"
+    created: "2026-12-11T11:21:10.668907936Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10490,7 +10524,7 @@ entries:
     version: 6.8.2
   - apiVersion: v2
     appVersion: 6.8.1
-    created: "2026-12-09T06:57:55.129197744Z"
+    created: "2026-12-11T11:21:10.656728959Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10528,7 +10562,7 @@ entries:
     version: 6.8.1
   - apiVersion: v2
     appVersion: 6.8.0
-    created: "2026-12-09T06:57:55.118867505Z"
+    created: "2026-12-11T11:21:10.643976191Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10566,7 +10600,7 @@ entries:
     version: 6.8.0
   - apiVersion: v2
     appVersion: 6.7.9
-    created: "2026-12-09T06:57:55.108876401Z"
+    created: "2026-12-11T11:21:10.632949868Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10604,7 +10638,7 @@ entries:
     version: 6.7.9
   - apiVersion: v2
     appVersion: 6.7.8
-    created: "2026-12-09T06:57:55.097120291Z"
+    created: "2026-12-11T11:21:10.623065538Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10642,7 +10676,7 @@ entries:
     version: 6.7.8
   - apiVersion: v2
     appVersion: 6.7.7
-    created: "2026-12-09T06:57:55.086173294Z"
+    created: "2026-12-11T11:21:10.612208368Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10680,7 +10714,7 @@ entries:
     version: 6.7.7
   - apiVersion: v2
     appVersion: 6.7.7-rc2
-    created: "2026-12-09T06:57:55.07620588Z"
+    created: "2026-12-11T11:21:10.600540932Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10718,7 +10752,7 @@ entries:
     version: 6.7.7-rc2
   - apiVersion: v2
     appVersion: 6.7.7-rc1
-    created: "2026-12-09T06:57:55.066104715Z"
+    created: "2026-12-11T11:21:10.59010609Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10756,7 +10790,7 @@ entries:
     version: 6.7.7-rc1
   - apiVersion: v2
     appVersion: 6.7.6
-    created: "2026-12-09T06:57:55.054391676Z"
+    created: "2026-12-11T11:21:10.579919224Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10794,7 +10828,7 @@ entries:
     version: 6.7.6
   - apiVersion: v2
     appVersion: 6.7.5
-    created: "2026-12-09T06:57:55.04353333Z"
+    created: "2026-12-11T11:21:10.563383689Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10832,7 +10866,7 @@ entries:
     version: 6.7.5
   - apiVersion: v2
     appVersion: 6.7.4
-    created: "2026-12-09T06:57:55.032784095Z"
+    created: "2026-12-11T11:21:10.551783984Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10870,7 +10904,7 @@ entries:
     version: 6.7.4
   - apiVersion: v2
     appVersion: 6.7.4-rc1
-    created: "2026-12-09T06:57:55.022242083Z"
+    created: "2026-12-11T11:21:10.542105618Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10908,7 +10942,7 @@ entries:
     version: 6.7.4-rc1
   - apiVersion: v2
     appVersion: 6.7.3
-    created: "2026-12-09T06:57:55.010736467Z"
+    created: "2026-12-11T11:21:10.53232604Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10946,7 +10980,7 @@ entries:
     version: 6.7.3
   - apiVersion: v2
     appVersion: 6.7.2-rc2
-    created: "2026-12-09T06:57:54.998713174Z"
+    created: "2026-12-11T11:21:10.521770976Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -10984,7 +11018,7 @@ entries:
     version: 6.7.2-rc2
   - apiVersion: v2
     appVersion: 6.7.2-rc1
-    created: "2026-12-09T06:57:54.987695825Z"
+    created: "2026-12-11T11:21:10.510149491Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11022,7 +11056,7 @@ entries:
     version: 6.7.2-rc1
   - apiVersion: v2
     appVersion: 6.7.1
-    created: "2026-12-09T06:57:54.975723743Z"
+    created: "2026-12-11T11:21:10.500313522Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11060,7 +11094,7 @@ entries:
     version: 6.7.1
   - apiVersion: v2
     appVersion: 6.7.1-rc
-    created: "2026-12-09T06:57:54.964409419Z"
+    created: "2026-12-11T11:21:10.489935921Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11098,7 +11132,7 @@ entries:
     version: 6.7.1-rc
   - apiVersion: v2
     appVersion: 6.7.0
-    created: "2026-12-09T06:57:54.952247105Z"
+    created: "2026-12-11T11:21:10.47899311Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11136,7 +11170,7 @@ entries:
     version: 6.7.0
   - apiVersion: v2
     appVersion: 6.6.9
-    created: "2026-12-09T06:57:54.941753983Z"
+    created: "2026-12-11T11:21:10.468086789Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11174,7 +11208,7 @@ entries:
     version: 6.6.9
   - apiVersion: v2
     appVersion: 6.6.8
-    created: "2026-12-09T06:57:54.9318066Z"
+    created: "2026-12-11T11:21:10.454471563Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11212,7 +11246,7 @@ entries:
     version: 6.6.8
   - apiVersion: v2
     appVersion: 6.6.7
-    created: "2026-12-09T06:57:54.920551078Z"
+    created: "2026-12-11T11:21:10.439775726Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11250,7 +11284,7 @@ entries:
     version: 6.6.7
   - apiVersion: v2
     appVersion: 6.6.6
-    created: "2026-12-09T06:57:54.909709521Z"
+    created: "2026-12-11T11:21:10.428865845Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11288,7 +11322,7 @@ entries:
     version: 6.6.6
   - apiVersion: v2
     appVersion: 6.6.5
-    created: "2026-12-09T06:57:54.900127064Z"
+    created: "2026-12-11T11:21:10.418037115Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11326,7 +11360,7 @@ entries:
     version: 6.6.5
   - apiVersion: v2
     appVersion: 6.6.4
-    created: "2026-12-09T06:57:54.88947691Z"
+    created: "2026-12-11T11:21:10.407700435Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11364,7 +11398,7 @@ entries:
     version: 6.6.4
   - apiVersion: v2
     appVersion: 6.6.3
-    created: "2026-12-09T06:57:54.879807981Z"
+    created: "2026-12-11T11:21:10.395997768Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11402,7 +11436,7 @@ entries:
     version: 6.6.3
   - apiVersion: v2
     appVersion: 6.6.2
-    created: "2026-12-09T06:57:54.869231708Z"
+    created: "2026-12-11T11:21:10.385692051Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11440,7 +11474,7 @@ entries:
     version: 6.6.2
   - apiVersion: v2
     appVersion: 6.6.1
-    created: "2026-12-09T06:57:54.858423663Z"
+    created: "2026-12-11T11:21:10.375499094Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11478,7 +11512,7 @@ entries:
     version: 6.6.1
   - apiVersion: v2
     appVersion: 6.6.0
-    created: "2026-12-09T06:57:54.848224806Z"
+    created: "2026-12-11T11:21:10.364308987Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11516,7 +11550,7 @@ entries:
     version: 6.6.0
   - apiVersion: v2
     appVersion: 6.5.9
-    created: "2026-12-09T06:57:54.838262622Z"
+    created: "2026-12-11T11:21:10.353253293Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11554,7 +11588,7 @@ entries:
     version: 6.5.9
   - apiVersion: v2
     appVersion: 6.5.8
-    created: "2026-12-09T06:57:54.828093065Z"
+    created: "2026-12-11T11:21:10.343084517Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11592,7 +11626,7 @@ entries:
     version: 6.5.8
   - apiVersion: v2
     appVersion: 6.5.7
-    created: "2026-12-09T06:57:54.817697396Z"
+    created: "2026-12-11T11:21:10.333000572Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11630,7 +11664,7 @@ entries:
     version: 6.5.7
   - apiVersion: v2
     appVersion: 6.5.6
-    created: "2026-12-09T06:57:54.807463388Z"
+    created: "2026-12-11T11:21:10.322292616Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11668,7 +11702,7 @@ entries:
     version: 6.5.6
   - apiVersion: v2
     appVersion: 6.5.5
-    created: "2026-12-09T06:57:54.797057098Z"
+    created: "2026-12-11T11:21:10.310242591Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11706,7 +11740,7 @@ entries:
     version: 6.5.5
   - apiVersion: v2
     appVersion: 6.5.4
-    created: "2026-12-09T06:57:54.786597547Z"
+    created: "2026-12-11T11:21:10.299994615Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11744,7 +11778,7 @@ entries:
     version: 6.5.4
   - apiVersion: v2
     appVersion: 6.5.3
-    created: "2026-12-09T06:57:54.776914198Z"
+    created: "2026-12-11T11:21:10.288024612Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11782,7 +11816,7 @@ entries:
     version: 6.5.3
   - apiVersion: v2
     appVersion: 6.5.2
-    created: "2026-12-09T06:57:54.76664514Z"
+    created: "2026-12-11T11:21:10.278190993Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11820,7 +11854,7 @@ entries:
     version: 6.5.2
   - apiVersion: v2
     appVersion: 6.5.1
-    created: "2026-12-09T06:57:54.756343481Z"
+    created: "2026-12-11T11:21:10.267940505Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11858,7 +11892,7 @@ entries:
     version: 6.5.1
   - apiVersion: v2
     appVersion: 6.5.0
-    created: "2026-12-09T06:57:54.746683783Z"
+    created: "2026-12-11T11:21:10.256887861Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11896,7 +11930,7 @@ entries:
     version: 6.5.0
   - apiVersion: v2
     appVersion: 6.4.9
-    created: "2026-12-09T06:57:54.736644948Z"
+    created: "2026-12-11T11:21:10.245853237Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11934,7 +11968,7 @@ entries:
     version: 6.4.9
   - apiVersion: v2
     appVersion: 6.4.8
-    created: "2026-12-09T06:57:54.726455411Z"
+    created: "2026-12-11T11:21:10.235508758Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -11972,7 +12006,7 @@ entries:
     version: 6.4.8
   - apiVersion: v2
     appVersion: 6.4.7
-    created: "2026-12-09T06:57:54.716794681Z"
+    created: "2026-12-11T11:21:10.225017556Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12010,7 +12044,7 @@ entries:
     version: 6.4.7
   - apiVersion: v2
     appVersion: 6.4.6
-    created: "2026-12-09T06:57:54.706846188Z"
+    created: "2026-12-11T11:21:10.214092655Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12048,7 +12082,7 @@ entries:
     version: 6.4.6
   - apiVersion: v2
     appVersion: 6.4.5
-    created: "2026-12-09T06:57:54.696480859Z"
+    created: "2026-12-11T11:21:10.202969209Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12086,7 +12120,7 @@ entries:
     version: 6.4.5
   - apiVersion: v2
     appVersion: 6.4.4
-    created: "2026-12-09T06:57:54.686501296Z"
+    created: "2026-12-11T11:21:10.191911185Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12124,7 +12158,7 @@ entries:
     version: 6.4.4
   - apiVersion: v2
     appVersion: 6.4.3
-    created: "2026-12-09T06:57:54.676838576Z"
+    created: "2026-12-11T11:21:10.181877192Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12162,7 +12196,7 @@ entries:
     version: 6.4.3
   - apiVersion: v2
     appVersion: 6.4.2
-    created: "2026-12-09T06:57:54.666595809Z"
+    created: "2026-12-11T11:21:10.170600584Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12200,7 +12234,7 @@ entries:
     version: 6.4.2
   - apiVersion: v2
     appVersion: 6.4.1
-    created: "2026-12-09T06:57:54.656263479Z"
+    created: "2026-12-11T11:21:10.157992148Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12238,7 +12272,7 @@ entries:
     version: 6.4.1
   - apiVersion: v2
     appVersion: 6.4.0
-    created: "2026-12-09T06:57:54.64659967Z"
+    created: "2026-12-11T11:21:10.147029066Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12276,7 +12310,7 @@ entries:
     version: 6.4.0
   - apiVersion: v2
     appVersion: 6.3.9
-    created: "2026-12-09T06:57:54.636479074Z"
+    created: "2026-12-11T11:21:10.136575594Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12314,7 +12348,7 @@ entries:
     version: 6.3.9
   - apiVersion: v2
     appVersion: 6.3.8
-    created: "2026-12-09T06:57:54.626157875Z"
+    created: "2026-12-11T11:21:10.125780796Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12352,7 +12386,7 @@ entries:
     version: 6.3.8
   - apiVersion: v2
     appVersion: 6.3.7
-    created: "2026-12-09T06:57:54.615966808Z"
+    created: "2026-12-11T11:21:10.114815524Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12390,7 +12424,7 @@ entries:
     version: 6.3.7
   - apiVersion: v2
     appVersion: 6.3.6
-    created: "2026-12-09T06:57:54.606150998Z"
+    created: "2026-12-11T11:21:10.102233969Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12428,7 +12462,7 @@ entries:
     version: 6.3.6
   - apiVersion: v2
     appVersion: 6.3.5
-    created: "2026-12-09T06:57:54.59590721Z"
+    created: "2026-12-11T11:21:10.092805228Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12466,7 +12500,7 @@ entries:
     version: 6.3.5
   - apiVersion: v2
     appVersion: 6.3.4
-    created: "2026-12-09T06:57:54.585986597Z"
+    created: "2026-12-11T11:21:10.083106892Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12504,7 +12538,7 @@ entries:
     version: 6.3.4
   - apiVersion: v2
     appVersion: 6.3.3
-    created: "2026-12-09T06:57:54.575951002Z"
+    created: "2026-12-11T11:21:10.073061149Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12542,7 +12576,7 @@ entries:
     version: 6.3.3
   - apiVersion: v2
     appVersion: 6.3.2
-    created: "2026-12-09T06:57:54.565487391Z"
+    created: "2026-12-11T11:21:10.061975894Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12580,7 +12614,7 @@ entries:
     version: 6.3.2
   - apiVersion: v2
     appVersion: 6.3.1
-    created: "2026-12-09T06:57:54.55567233Z"
+    created: "2026-12-11T11:21:10.050762226Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12618,7 +12652,7 @@ entries:
     version: 6.3.1
   - apiVersion: v2
     appVersion: 6.3.0
-    created: "2026-12-09T06:57:54.545638085Z"
+    created: "2026-12-11T11:21:10.041125011Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12656,7 +12690,7 @@ entries:
     version: 6.3.0
   - apiVersion: v2
     appVersion: 6.2.9
-    created: "2026-12-09T06:57:54.535149934Z"
+    created: "2026-12-11T11:21:10.031301822Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12694,7 +12728,7 @@ entries:
     version: 6.2.9
   - apiVersion: v2
     appVersion: 6.2.8
-    created: "2026-12-09T06:57:54.525262442Z"
+    created: "2026-12-11T11:21:10.021186818Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12732,7 +12766,7 @@ entries:
     version: 6.2.8
   - apiVersion: v2
     appVersion: 6.2.7
-    created: "2026-12-09T06:57:54.515602883Z"
+    created: "2026-12-11T11:21:10.010048742Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12770,7 +12804,7 @@ entries:
     version: 6.2.7
   - apiVersion: v2
     appVersion: 6.2.6
-    created: "2026-12-09T06:57:54.505951244Z"
+    created: "2026-12-11T11:21:09.995599219Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12808,7 +12842,7 @@ entries:
     version: 6.2.6
   - apiVersion: v2
     appVersion: 6.2.5
-    created: "2026-12-09T06:57:54.495634955Z"
+    created: "2026-12-11T11:21:09.982746499Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12846,7 +12880,7 @@ entries:
     version: 6.2.5
   - apiVersion: v2
     appVersion: 6.2.4
-    created: "2026-12-09T06:57:54.485545109Z"
+    created: "2026-12-11T11:21:09.971211125Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12884,7 +12918,7 @@ entries:
     version: 6.2.4
   - apiVersion: v2
     appVersion: 6.2.3
-    created: "2026-12-09T06:57:54.475458024Z"
+    created: "2026-12-11T11:21:09.960613321Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12922,7 +12956,7 @@ entries:
     version: 6.2.3
   - apiVersion: v2
     appVersion: 6.2.2
-    created: "2026-12-09T06:57:54.465528482Z"
+    created: "2026-12-11T11:21:09.945546645Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12960,7 +12994,7 @@ entries:
     version: 6.2.2
   - apiVersion: v2
     appVersion: 6.2.1
-    created: "2026-12-09T06:57:54.456051115Z"
+    created: "2026-12-11T11:21:09.930676085Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -12998,7 +13032,7 @@ entries:
     version: 6.2.1
   - apiVersion: v2
     appVersion: 6.2.0
-    created: "2026-12-09T06:57:54.445765066Z"
+    created: "2026-12-11T11:21:09.918865395Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13036,7 +13070,7 @@ entries:
     version: 6.2.0
   - apiVersion: v2
     appVersion: 6.1.9
-    created: "2026-12-09T06:57:54.435737512Z"
+    created: "2026-12-11T11:21:09.908410283Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13074,7 +13108,7 @@ entries:
     version: 6.1.9
   - apiVersion: v2
     appVersion: 6.1.8
-    created: "2026-12-09T06:57:54.425366282Z"
+    created: "2026-12-11T11:21:09.896595634Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13112,7 +13146,7 @@ entries:
     version: 6.1.8
   - apiVersion: v2
     appVersion: 6.1.7
-    created: "2026-12-09T06:57:54.414963772Z"
+    created: "2026-12-11T11:21:09.88405279Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13150,7 +13184,7 @@ entries:
     version: 6.1.7
   - apiVersion: v2
     appVersion: 6.1.6
-    created: "2026-12-09T06:57:54.405304544Z"
+    created: "2026-12-11T11:21:09.871323192Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13188,7 +13222,7 @@ entries:
     version: 6.1.6
   - apiVersion: v2
     appVersion: 6.1.5
-    created: "2026-12-09T06:57:54.395774046Z"
+    created: "2026-12-11T11:21:09.859617525Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13226,7 +13260,7 @@ entries:
     version: 6.1.5
   - apiVersion: v2
     appVersion: 6.1.4
-    created: "2026-12-09T06:57:54.385686831Z"
+    created: "2026-12-11T11:21:09.847728214Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13264,7 +13298,7 @@ entries:
     version: 6.1.4
   - apiVersion: v2
     appVersion: 6.1.3
-    created: "2026-12-09T06:57:54.375463074Z"
+    created: "2026-12-11T11:21:09.835198321Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13302,7 +13336,7 @@ entries:
     version: 6.1.3
   - apiVersion: v2
     appVersion: 6.1.2
-    created: "2026-12-09T06:57:54.366096718Z"
+    created: "2026-12-11T11:21:09.824507864Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13340,7 +13374,7 @@ entries:
     version: 6.1.2
   - apiVersion: v2
     appVersion: 6.1.1
-    created: "2026-12-09T06:57:54.355599577Z"
+    created: "2026-12-11T11:21:09.813026892Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13378,7 +13412,7 @@ entries:
     version: 6.1.1
   - apiVersion: v2
     appVersion: 6.1.0
-    created: "2026-12-09T06:57:54.346316484Z"
+    created: "2026-12-11T11:21:09.801745043Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13416,7 +13450,7 @@ entries:
     version: 6.1.0
   - apiVersion: v2
     appVersion: 6.0.9
-    created: "2026-12-09T06:57:54.336534833Z"
+    created: "2026-12-11T11:21:09.790092407Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13454,7 +13488,7 @@ entries:
     version: 6.0.9
   - apiVersion: v2
     appVersion: 6.0.8
-    created: "2026-12-09T06:57:54.326401536Z"
+    created: "2026-12-11T11:21:09.779670956Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13492,7 +13526,7 @@ entries:
     version: 6.0.8
   - apiVersion: v2
     appVersion: 6.0.7
-    created: "2026-12-09T06:57:54.316663536Z"
+    created: "2026-12-11T11:21:09.767610292Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13530,7 +13564,7 @@ entries:
     version: 6.0.7
   - apiVersion: v2
     appVersion: 6.0.6
-    created: "2026-12-09T06:57:54.306305777Z"
+    created: "2026-12-11T11:21:09.75513543Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13568,7 +13602,7 @@ entries:
     version: 6.0.6
   - apiVersion: v2
     appVersion: 6.0.5
-    created: "2026-12-09T06:57:54.29544267Z"
+    created: "2026-12-11T11:21:09.742872671Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13601,7 +13635,7 @@ entries:
     version: 6.0.5
   - apiVersion: v2
     appVersion: 6.0.4
-    created: "2026-12-09T06:57:54.28846517Z"
+    created: "2026-12-11T11:21:09.733666285Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13634,7 +13668,7 @@ entries:
     version: 6.0.4
   - apiVersion: v2
     appVersion: 6.0.3
-    created: "2026-12-09T06:57:54.281669652Z"
+    created: "2026-12-11T11:21:09.725475168Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13667,7 +13701,7 @@ entries:
     version: 6.0.3
   - apiVersion: v2
     appVersion: 6.0.2
-    created: "2026-12-09T06:57:54.275116567Z"
+    created: "2026-12-11T11:21:09.718371424Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13700,7 +13734,7 @@ entries:
     version: 6.0.2
   - apiVersion: v2
     appVersion: 6.0.1
-    created: "2026-12-09T06:57:54.268129937Z"
+    created: "2026-12-11T11:21:09.709448333Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13733,7 +13767,7 @@ entries:
     version: 6.0.1
   - apiVersion: v2
     appVersion: 6.0.0
-    created: "2026-12-09T06:57:54.261823936Z"
+    created: "2026-12-11T11:21:09.701214407Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13766,7 +13800,7 @@ entries:
     version: 6.0.0
   - apiVersion: v2
     appVersion: 5.9.9
-    created: "2026-12-09T06:57:54.25510761Z"
+    created: "2026-12-11T11:21:09.69395535Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13799,7 +13833,7 @@ entries:
     version: 5.9.9
   - apiVersion: v2
     appVersion: 5.9.8
-    created: "2026-12-09T06:57:54.247850855Z"
+    created: "2026-12-11T11:21:09.686595821Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13832,7 +13866,7 @@ entries:
     version: 5.9.8
   - apiVersion: v2
     appVersion: 5.9.7
-    created: "2026-12-09T06:57:54.240752652Z"
+    created: "2026-12-11T11:21:09.679089669Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13865,7 +13899,7 @@ entries:
     version: 5.9.7
   - apiVersion: v2
     appVersion: 5.9.6
-    created: "2026-12-09T06:57:54.232637306Z"
+    created: "2026-12-11T11:21:09.671990385Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13898,7 +13932,7 @@ entries:
     version: 5.9.6
   - apiVersion: v2
     appVersion: 5.9.5
-    created: "2026-12-09T06:57:54.225905399Z"
+    created: "2026-12-11T11:21:09.663675337Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13931,7 +13965,7 @@ entries:
     version: 5.9.5
   - apiVersion: v2
     appVersion: 5.9.4
-    created: "2026-12-09T06:57:54.21833154Z"
+    created: "2026-12-11T11:21:09.654910039Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13964,7 +13998,7 @@ entries:
     version: 5.9.4
   - apiVersion: v2
     appVersion: 5.9.3
-    created: "2026-12-09T06:57:54.212046089Z"
+    created: "2026-12-11T11:21:09.646886347Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -13997,7 +14031,7 @@ entries:
     version: 5.9.3
   - apiVersion: v2
     appVersion: 5.9.2
-    created: "2026-12-09T06:57:54.204855725Z"
+    created: "2026-12-11T11:21:09.638211291Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -14030,7 +14064,7 @@ entries:
     version: 5.9.2
   - apiVersion: v2
     appVersion: 5.9.1
-    created: "2026-12-09T06:57:54.196757598Z"
+    created: "2026-12-11T11:21:09.626987933Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -14063,7 +14097,7 @@ entries:
     version: 5.9.1
   - apiVersion: v2
     appVersion: 5.9.0
-    created: "2026-12-09T06:57:54.189490584Z"
+    created: "2026-12-11T11:21:09.617954981Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -14096,7 +14130,7 @@ entries:
     version: 5.9.0
   - apiVersion: v2
     appVersion: 5.8.9
-    created: "2026-12-09T06:57:54.182456123Z"
+    created: "2026-12-11T11:21:09.606514099Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -14129,7 +14163,7 @@ entries:
     version: 5.8.9
   - apiVersion: v2
     appVersion: 5.8.7
-    created: "2026-12-09T06:57:54.175469752Z"
+    created: "2026-12-11T11:21:09.599957936Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -14162,7 +14196,7 @@ entries:
     version: 5.8.7
   - apiVersion: v2
     appVersion: 5.8.6
-    created: "2026-12-09T06:57:54.168030084Z"
+    created: "2026-12-11T11:21:09.592344022Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -14195,7 +14229,7 @@ entries:
     version: 5.8.6
   - apiVersion: v2
     appVersion: 5.8.5
-    created: "2026-12-09T06:57:54.160451305Z"
+    created: "2026-12-11T11:21:09.583475513Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -14228,7 +14262,7 @@ entries:
     version: 5.8.5
   - apiVersion: v2
     appVersion: 5.8.4
-    created: "2026-12-09T06:57:54.153642558Z"
+    created: "2026-12-11T11:21:09.57445094Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -14261,7 +14295,7 @@ entries:
     version: 5.8.4
   - apiVersion: v2
     appVersion: 5.8.3
-    created: "2026-12-09T06:57:54.146632716Z"
+    created: "2026-12-11T11:21:09.567149821Z"
     dependencies:
     - alias: postgresql
       condition: postgresql.enabled
@@ -14294,7 +14328,7 @@ entries:
     version: 5.8.3
   - apiVersion: v1
     appVersion: 5.4.4
-    created: "2026-12-09T06:57:54.139168259Z"
+    created: "2026-12-11T11:21:09.558791173Z"
     description: Waldur - Open-Source Cloud Marketplace
     digest: cc2264c6087d9cd4d6281c8cfd4dfbe260d9c0dadd064a3a698417ec17d15824
     home: https://waldur.com
@@ -14315,7 +14349,7 @@ entries:
     version: 5.8.0
   - apiVersion: v1
     appVersion: 5.4.4
-    created: "2026-12-09T06:57:54.137717408Z"
+    created: "2026-12-11T11:21:09.557309172Z"
     description: Waldur - Open-Source Cloud Marketplace
     digest: be6d7382fafb144d5e2ae464f6e38ac62985f27b1298c8e09e50d51d70bc3eb5
     home: https://waldur.com
@@ -14336,7 +14370,7 @@ entries:
     version: 5.7.8
   - apiVersion: v1
     appVersion: 5.4.4
-    created: "2026-12-09T06:57:54.136195666Z"
+    created: "2026-12-11T11:21:09.555845103Z"
     description: Waldur - Open-Source Cloud Marketplace
     digest: d6117a719598c5532b56a9473aefda018a94ec4707014cb07f20b88ef2accccd
     home: https://waldur.com
@@ -14357,7 +14391,7 @@ entries:
     version: 5.7.7
   - apiVersion: v1
     appVersion: 5.4.4
-    created: "2026-12-09T06:57:54.134380529Z"
+    created: "2026-12-11T11:21:09.554373373Z"
     description: Waldur - Open-Source Cloud Marketplace
     digest: 0d73abfb74df7bcde2151ac719dcf272d05a024ef8ba9ccbf03e3d855c5e8d77
     home: https://waldur.com
@@ -14378,7 +14412,7 @@ entries:
     version: 5.7.6
   - apiVersion: v1
     appVersion: 5.4.4
-    created: "2026-12-09T06:57:54.13296449Z"
+    created: "2026-12-11T11:21:09.552341492Z"
     description: Waldur - Open-Source Cloud Marketplace
     digest: 47550c3381a7707e9af83fc19862e5c0d499d698ad8548d0958997635aed0693
     home: https://waldur.com
@@ -14399,7 +14433,7 @@ entries:
     version: 5.7.5
   - apiVersion: v1
     appVersion: 5.4.4
-    created: "2026-12-09T06:57:54.131580059Z"
+    created: "2026-12-11T11:21:09.550848821Z"
     description: Waldur - Open-Source Cloud Marketplace
     digest: 7e60adc120be66dc0538fa35b457f223702542945241231dc4408e7975fb5183
     home: https://waldur.com
@@ -14420,7 +14454,7 @@ entries:
     version: 5.7.4
   - apiVersion: v1
     appVersion: 5.4.4
-    created: "2026-12-09T06:57:54.130081348Z"
+    created: "2026-12-11T11:21:09.548422743Z"
     description: Waldur - Open-Source Cloud Marketplace
     digest: 5ce1c52e9e24d73aab19732db11c2f38da23e821260b4bb9eea6c1841b21502e
     home: https://waldur.com
@@ -14441,7 +14475,7 @@ entries:
     version: 5.7.3
   - apiVersion: v1
     appVersion: 5.4.4
-    created: "2026-12-09T06:57:54.12811285Z"
+    created: "2026-12-11T11:21:09.546862551Z"
     description: Waldur - Open-Source Cloud Marketplace
     digest: 493a48776dcbf47df7f4092ef312460081ad868452df704dbf8eb05ae2eaf21a
     home: https://waldur.com
@@ -14462,7 +14496,7 @@ entries:
     version: 0.1.9
   - apiVersion: v1
     appVersion: 4.4.2
-    created: "2026-12-09T06:57:54.126532027Z"
+    created: "2026-12-11T11:21:09.545236448Z"
     dependencies:
     - condition: postgresql.enabled
       name: postgresql
@@ -14490,4 +14524,4 @@ entries:
     urls:
     - charts/waldur-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-09T06:57:54.123954169Z"
+generated: "2026-12-11T11:21:09.542281978Z"

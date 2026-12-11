@@ -399,8 +399,12 @@ waldur:
     script:
       enabled: true
       dockerImages:
-        python: "opennode/python-script-runner:0.1.1"
-        shell: "alpine:3"
+        python:
+          image: "opennode/python-script-runner:0.1.1"
+          command: python
+        shell:
+          image: "alpine:3"
+          command: sh
       kubeconfigPath: "test/k8s/kubeconfig"
       kubeconfig: |
         test content

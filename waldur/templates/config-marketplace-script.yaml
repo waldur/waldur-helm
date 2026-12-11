@@ -18,6 +18,14 @@ data:
     K8S_NAMESPACE: "{{ .Values.waldur.marketplace.script.k8sNamespace | default .Release.Namespace }}"
 
     {{ if .Values.waldur.marketplace.script.dockerImages }}
+    {{- if not (kindIs "map" .Values.waldur.marketplace.script.dockerImages) }}
+    {{- fail "waldur.marketplace.script.dockerImages must be a map of names to {image, command}" }}
+    {{- end }}
+    {{- range $name, $entry := .Values.waldur.marketplace.script.dockerImages }}
+    {{- if not (and (kindIs "map" $entry) $entry.image $entry.command) }}
+    {{- fail (printf "waldur.marketplace.script.dockerImages.%s must be a map with image and command, for example {image: \"python:3.12-alpine\", command: python}" $name) }}
+    {{- end }}
+    {{- end }}
     # Available Docker images for script execution
     DOCKER_IMAGES: {{ .Values.waldur.marketplace.script.dockerImages | toJson }}
     {{ end }}

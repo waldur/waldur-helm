@@ -719,6 +719,12 @@ waldur:
     countries: []
     script:
       enabled: false
+      # Images the scripts of an offering can run in, keyed by the name an
+      # offering's `language` refers to. Replaces Waldur's built-in python,
+      # shell and ansible entries, so list those too if offerings use them.
+      #   python:
+      #     image: "python:3.12-alpine"
+      #     command: python
       dockerImages: {}
       kubeconfigPath: "k8s/kubeconfig"
       kubeconfig: ""

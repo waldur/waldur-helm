@@ -1,0 +1,52 @@
+suite: marketplace script configmap
+templates:
+  - templates/config-marketplace-script.yaml
+
+tests:
+  - it: renders dockerImages as the map Mastermind reads
+    set:
+      waldur.marketplace.script.enabled: true
+      waldur.marketplace.script.dockerImages:
+        python:
+          image: "python:3.12-alpine"
+          command: python
+    asserts:
+      - matchRegex:
+          path: data["marketplace-script.yaml"]
+          pattern: 'DOCKER_IMAGES: \{"python":\{"command":"python","image":"python:3.12-alpine"\}\}'
+
+  - it: leaves DOCKER_IMAGES out when dockerImages is empty
+    set:
+      waldur.marketplace.script.enabled: true
+    asserts:
+      - notMatchRegex:
+          path: data["marketplace-script.yaml"]
+          pattern: DOCKER_IMAGES
+
+  - it: refuses an entry that is only an image name
+    set:
+      waldur.marketplace.script.enabled: true
+      waldur.marketplace.script.dockerImages:
+        python: "python:3.12-alpine"
+    asserts:
+      - failedTemplate:
+          errorPattern: "dockerImages.python must be a map with image and command"
+
+  - it: refuses a list instead of a map
+    set:
+      waldur.marketplace.script.enabled: true
+      waldur.marketplace.script.dockerImages:
+        - "python:3.12-alpine"
+    asserts:
+      - failedTemplate:
+          errorPattern: "dockerImages must be a map of names to"
+
+  - it: refuses an entry without a command
+    set:
+      waldur.marketplace.script.enabled: true
+      waldur.marketplace.script.dockerImages:
+        shell:
+          image: "alpine:3"
+    asserts:
+      - failedTemplate:
+          errorPattern: "dockerImages.shell must be a map with image and command"

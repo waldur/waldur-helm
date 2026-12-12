@@ -800,6 +800,11 @@ waldur:
   # permanent, so choose the period by your audit-retention policy. Staff
   # cannot change it from the UI.
   # eventRetentionDays: 365
+  # Days to keep the per-recipient record of notifications: what each user
+  # was sent, and whether they read it in the portal. A daily job deletes
+  # older records. Unset keeps the image default of 365 days; 0 keeps them
+  # forever. Staff cannot change it from the UI.
+  # notificationRetentionDays: 365
   projectEndDateRequired: false
   # Set to manage it from the chart; unset, administrators decide.
   # enableStrictCheckAcceptingInvitation: false

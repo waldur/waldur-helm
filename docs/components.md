@@ -444,6 +444,29 @@ waldur:
 See the event retention page of the Waldur admin guide for how the cleanup
 runs on a large table and how to choose a period.
 
+### Notification record retention
+
+Waldur keeps a record of each notification per recipient: what each user was
+sent, or would have been sent had the notification been switched on, and
+whether they read it in the portal. A daily Celery beat task deletes records
+older than `waldur.notificationRetentionDays`, which defaults to 365 days in
+the image:
+
+```yaml
+waldur:
+  notificationRetentionDays: 90
+```
+
+- Whole days. Unset keeps the image default of 365; `0` keeps the records
+  forever. The chart refuses to render anything but a whole number.
+- It is rendered into `override.conf.py` as
+  `WALDUR_CORE["NOTIFICATION_DELIVERY_RETENTION_DAYS"]`. It is a deployment
+  setting: staff cannot change it from the UI or through
+  `waldur.settingsOverrides`.
+- A user's records are deleted with the user, whatever the period.
+- As with event retention, restart the worker, beat and API deployments after
+  changing only this value.
+
 ## High Availability Considerations
 
 1. **API Layer:**

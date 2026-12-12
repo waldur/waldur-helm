@@ -99,3 +99,24 @@ tests:
           content:
             name: WALDUR_DEMO_PRESETS_ENABLED
             value: "true"
+
+  - it: passes the OpenStack emulator mapping from its Secret
+    set:
+      waldur.demoPresets.openstackEmulators.existingSecret: demo-emulators
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: WALDUR_DEMO_PRESETS_OPENSTACK_EMULATORS
+            valueFrom:
+              secretKeyRef:
+                name: demo-emulators
+                key: emulators
+
+  - it: leaves the OpenStack emulator mapping out by default
+    asserts:
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: WALDUR_DEMO_PRESETS_OPENSTACK_EMULATORS
+          any: true

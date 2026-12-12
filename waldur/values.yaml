@@ -373,6 +373,15 @@ waldur:
     staffPassword:
       existingSecret: ""
       key: "password"
+    # A Secret holding, as JSON, the openstack-emulators the presets' OpenStack
+    # clouds load into, by the name a preset's cloud gives ("alpha", "beta"):
+    # {"alpha": {"keystone_url", "status_url", "username", "password",
+    # "domain", "project"}}. A load that cleans up first resets each emulator
+    # and loads its clouds into it. Unset leaves the clouds at their
+    # placeholder hosts.
+    openstackEmulators:
+      existingSecret: ""
+      key: "emulators"
   mail:
     existingSecret:
       name: ""

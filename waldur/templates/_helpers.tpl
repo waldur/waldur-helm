@@ -1180,6 +1180,13 @@ Takes the root context.
       name: {{ $p.staffPassword.existingSecret | quote }}
       key: {{ $p.staffPassword.key | default "password" | quote }}
 {{- end }}
+{{- if $p.openstackEmulators.existingSecret }}
+- name: WALDUR_DEMO_PRESETS_OPENSTACK_EMULATORS
+  valueFrom:
+    secretKeyRef:
+      name: {{ $p.openstackEmulators.existingSecret | quote }}
+      key: {{ $p.openstackEmulators.key | default "emulators" | quote }}
+{{- end }}
 {{- end -}}
 
 {{- define "waldur.demoPresets.volumeMounts" -}}

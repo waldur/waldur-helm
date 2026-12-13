@@ -338,6 +338,17 @@
     WALDUR_CORE["EVENT_RETENTION_DAYS"] = {{ $days }}
     {{ end }}
 
+    {{- /* Rendered into Python, so only whole non-negative numbers. Unlike
+    events, unset keeps the image default of 365 days, so 0 (keep forever) is
+    rendered too: the test is whether the key is set, not its truth. */}}
+    {{ if not (kindIs "invalid" .Values.waldur.notificationRetentionDays) }}
+    {{ $value := .Values.waldur.notificationRetentionDays }}
+    {{ $days := toString $value }}
+    {{ if kindIs "float64" $value }}{{ if ne (floor $value) $value }}{{ fail "waldur.notificationRetentionDays must be a whole number of days, 0 to keep the records forever" }}{{ end }}{{ $days = printf "%.0f" $value }}{{ end }}
+    {{ if not (regexMatch "^(0|[1-9][0-9]*)$" $days) }}{{ fail "waldur.notificationRetentionDays must be a whole number of days, 0 to keep the records forever" }}{{ end }}
+    WALDUR_CORE["NOTIFICATION_DELIVERY_RETENTION_DAYS"] = {{ $days }}
+    {{ end }}
+
     {{ if has "protect_freeipa_user_details" .Values.waldur.features }}
     WALDUR_CORE['PROTECT_USER_DETAILS_FOR_REGISTRATION_METHODS'] = ['FREEIPA']
     {{ end }}

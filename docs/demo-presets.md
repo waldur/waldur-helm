@@ -39,14 +39,29 @@ waldur:
     staffPassword:
       existingSecret: demo-staff
       key: password
+    # The openstack-emulators the presets' OpenStack clouds load into.
+    openstackEmulators:
+      existingSecret: demo-emulators
+      key: emulators
 ```
 
 ```bash
 kubectl create configmap site-presets --from-file=presets/
 kubectl create secret generic demo-staff --from-literal=password='...'
+kubectl create secret generic demo-emulators --from-literal=emulators='{
+  "alpha": {"keystone_url": "http://openstack-alpha:5000/v3",
+            "status_url": "http://openstack-alpha:10000",
+            "username": "admin", "password": "...",
+            "domain": "Default", "project": "admin"}}'
 ```
 
-These three settings are set on the API and the worker whether or not `enabled`
+A preset's OpenStack cloud names the emulator it belongs on (`"emulator":
+"alpha"`). With the mapping set, a load that cleans up first resets every mapped
+emulator and loads its clouds into it, keeping the preset's backend IDs, before
+anything is deleted, so the demo's tenants and VMs have a cloud behind them. An
+emulator that can't be reached fails the load with the database untouched.
+
+These four settings are set on the API and the worker whether or not `enabled`
 is on, because the `waldur demo_presets` command in a pod uses them too. A
 ConfigMap holds at most 1 MiB, which bounds the size of the presets it carries.
 

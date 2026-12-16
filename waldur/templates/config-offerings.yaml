@@ -1,0 +1,19 @@
+{{- $pruneModes := list "none" "archive" "delete" }}
+{{- if not (has .Values.waldur.offeringsPrune $pruneModes) }}
+{{- fail (printf "waldur.offeringsPrune: %v is not a prune mode — must be one of: %s" .Values.waldur.offeringsPrune (join ", " $pruneModes)) }}
+{{- end }}
+{{- /* The list is stored in a ConfigMap, and the loader ignores secrets. */}}
+{{- range .Values.waldur.offerings }}
+{{- if and (kindIs "map" .) (kindIs "map" .document) (hasKey .document "secret_options") }}
+{{- fail (printf "waldur.offerings: entry %v has secret_options, which would be stored in a ConfigMap and are not loaded — remove them and set them in the portal" .uuid) }}
+{{- end }}
+{{- end }}
+{{- if .Values.waldur.offerings }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mastermind-config-offerings-yaml
+data:
+  offerings.yaml: |
+{{ toYaml .Values.waldur.offerings | indent 4 }}
+{{- end }}

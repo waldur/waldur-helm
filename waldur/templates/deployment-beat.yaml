@@ -31,10 +31,13 @@ spec:
         {{- end }}
       annotations:
         checksum/custom-roles: {{ include (print $.Template.BasePath "/config-custom-roles.yaml") . | sha256sum }}
+        {{- if .Values.waldur.offerings }}
+        checksum/offerings: {{ toYaml .Values.waldur.offerings | sha256sum }}
+        {{- end }}
         checksum/override-config: {{ include "waldur.overrideConf" . | sha256sum }}
         {{- /* The checksums are the chart's: a podAnnotations entry under the same
         key would render a duplicate key, so it is dropped. */}}
-        {{- with omit (.Values.beat.podAnnotations | default dict) "checksum/override-config" "checksum/custom-roles" }}
+        {{- with omit (.Values.beat.podAnnotations | default dict) "checksum/override-config" "checksum/custom-roles" "checksum/offerings" }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
     spec:
@@ -87,6 +90,10 @@ spec:
             - initdb
           env:
             {{- include "waldur.credentials" . | nindent 13 }}
+             {{- if .Values.waldur.offerings }}
+             - name: WALDUR_OFFERINGS_PRUNE
+               value: {{ .Values.waldur.offeringsPrune | quote }}
+             {{- end }}
           volumeMounts:
             - name: api-override
               mountPath: /etc/waldur/override.conf.py
@@ -132,6 +139,11 @@ spec:
             - name: config-custom-roles-yaml
               mountPath: /etc/waldur/custom-roles.yaml
               subPath: custom-roles.yaml
+            {{- if .Values.waldur.offerings }}
+            - name: config-offerings-yaml
+              mountPath: /etc/waldur/offerings.yaml
+              subPath: offerings.yaml
+            {{- end }}
           resources:
             {{- toYaml .Values.apiResources | nindent 12 }}
       {{ end }}
@@ -209,6 +221,11 @@ spec:
       - name: config-custom-roles-yaml
         configMap:
           name: mastermind-config-custom-roles-yaml
+      {{- if .Values.waldur.offerings }}
+      - name: config-offerings-yaml
+        configMap:
+          name: mastermind-config-offerings-yaml
+      {{- end }}
       {{ if or .Values.waldur.mastermindTemplating.mastermindTemplatesPath .Values.waldur.mastermindTemplating.mastermindTemplates }}
       - name: waldur-mastermind-template
         configMap:

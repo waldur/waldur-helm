@@ -1,0 +1,111 @@
+suite: offering catalog
+templates:
+  - templates/config-offerings.yaml
+  - templates/deployment-beat.yaml
+  - templates/config-custom-roles.yaml
+
+tests:
+  - it: should render nothing without offerings
+    asserts:
+      - hasDocuments:
+          count: 0
+        template: templates/config-offerings.yaml
+      - notContains:
+          path: spec.template.spec.volumes
+          content:
+            name: config-offerings-yaml
+          any: true
+        template: templates/deployment-beat.yaml
+      - notExists:
+          path: spec.template.metadata.annotations["checksum/offerings"]
+        template: templates/deployment-beat.yaml
+
+  - it: should mount the catalog into the initdb container only
+    set: &offerings
+      waldur.offerings:
+        - uuid: "00000000000000000000000000000001"
+          provider:
+            slug: hpc-centre
+          category: HPC
+          state: active
+          document:
+            offering:
+              name: Batch compute
+              type: Marketplace.Basic
+            components:
+              - type: cpu
+                billing_type: usage
+                max_value: 1000000
+      waldur.offeringsPrune: archive
+    asserts:
+      - equal:
+          path: metadata.name
+          value: mastermind-config-offerings-yaml
+        template: templates/config-offerings.yaml
+      # An all-digit UUID stays a string, and a large limit an integer.
+      - matchRegex:
+          path: data["offerings.yaml"]
+          pattern: 'uuid: "00000000000000000000000000000001"'
+        template: templates/config-offerings.yaml
+      - matchRegex:
+          path: data["offerings.yaml"]
+          pattern: "max_value: 1000000\n"
+        template: templates/config-offerings.yaml
+      - equal:
+          path: spec.template.spec.initContainers[2].name
+          value: waldur-mastermind-migrate
+        template: templates/deployment-beat.yaml
+      - contains:
+          path: spec.template.spec.initContainers[2].volumeMounts
+          content:
+            name: config-offerings-yaml
+            mountPath: /etc/waldur/offerings.yaml
+            subPath: offerings.yaml
+        template: templates/deployment-beat.yaml
+      - contains:
+          path: spec.template.spec.initContainers[2].env
+          content:
+            name: WALDUR_OFFERINGS_PRUNE
+            value: "archive"
+        template: templates/deployment-beat.yaml
+      - notContains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            name: config-offerings-yaml
+          any: true
+        template: templates/deployment-beat.yaml
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: config-offerings-yaml
+            configMap:
+              name: mastermind-config-offerings-yaml
+        template: templates/deployment-beat.yaml
+
+  - it: should restart beat when the catalog changes
+    set: *offerings
+    asserts:
+      - matchRegex:
+          path: spec.template.metadata.annotations["checksum/offerings"]
+          pattern: "^[0-9a-f]{64}$"
+        template: templates/deployment-beat.yaml
+
+  - it: should reject an unknown prune mode
+    set:
+      waldur.offeringsPrune: remove
+    asserts:
+      - failedTemplate:
+          errorMessage: "waldur.offeringsPrune: remove is not a prune mode — must be one of: none, archive, delete"
+        template: templates/config-offerings.yaml
+
+  - it: should reject secret options
+    set:
+      waldur.offerings:
+        - uuid: "f3000000000000000000000000000001"
+          document:
+            secret_options:
+              token: abc
+    asserts:
+      - failedTemplate:
+          errorMessage: 'waldur.offerings: entry f3000000000000000000000000000001 has secret_options, which would be stored in a ConfigMap and are not loaded — remove them and set them in the portal'
+        template: templates/config-offerings.yaml

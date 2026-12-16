@@ -577,6 +577,42 @@ waldur:
   #       - CUSTOMER.LIST_USERS
   #       - PROJECT.LIST
   customRoles: []
+  # Marketplace offerings the deployment declares and initdb loads on every
+  # deployment: created when an entry is added, updated when it changes.
+  # Each entry pins one offering by "uuid" (quote it) and holds the document
+  # the offering export writes; `waldur export_offerings` writes whole
+  # entries. Secret options are never loaded from here. Requires a
+  # waldur-mastermind image newer than 8.1.5-rc.13; an earlier one ignores it.
+  # See "Offerings" in docs/configuration-overrides.md.
+  #
+  # offerings:
+  #   - uuid: "f3000000000000000000000000000001"
+  #     provider:
+  #       slug: hpc-centre
+  #       name: HPC Centre
+  #     category: HPC
+  #     state: active
+  #     document:
+  #       offering:
+  #         name: Batch compute
+  #         type: Marketplace.Basic
+  #       components:
+  #         - type: cpu
+  #           name: CPU
+  #           billing_type: usage
+  #           measured_unit: hours
+  #       plans:
+  #         - name: Default
+  #           unit: month
+  #           components:
+  #             - component_type: cpu
+  #               price: 0.5
+  offerings: []
+  # What happens to an offering loaded from this list once it is no longer in
+  # it, or is listed with "state: absent": "none" reports it and changes
+  # nothing, "archive" archives it, "delete" deletes it when no resource ever
+  # used it and archives it otherwise.
+  offeringsPrune: none
   authMethods:
     - LOCAL_SIGNIN
   socialAuthMethods: []

@@ -341,6 +341,8 @@ sequenceDiagram
 
 - **mastermind-config-custom-roles-yaml:** Custom (non-built-in) role definitions
 
+- **mastermind-config-offerings-yaml:** Offerings `initdb` loads (only when `waldur.offerings` is set)
+
 - **icons-config:** Custom icons and branding
 
 ### Secrets

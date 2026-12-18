@@ -246,3 +246,67 @@ no equivalent of `drop_stale_permissions` for roles — it just stops being
 managed. Set `is_active: false` on the entry instead (requires a
 waldur-mastermind image with waldur/waldur-mastermind!6317 — earlier images
 silently ignore `is_active: false`).
+
+## Offerings
+
+`waldur.offerings` declares marketplace offerings the deployment owns. The
+chart mounts the list as `/etc/waldur/offerings.yaml` into the `initdb` init
+container of the beat pod, and `initdb` loads it: an offering is created when
+an entry is added and updated when its entry changes. Changing the list
+restarts beat, so the change is loaded by the `helm upgrade` that brings it.
+
+```yaml
+waldur:
+  offerings:
+    - uuid: "f3000000000000000000000000000001"
+      provider:
+        slug: hpc-centre
+        name: HPC Centre
+      category: HPC
+      state: active
+      document:
+        offering:
+          name: Batch compute
+          type: Marketplace.Basic
+        components:
+          - type: cpu
+            name: CPU
+            billing_type: usage
+            measured_unit: hours
+        plans:
+          - name: Default
+            unit: month
+            components:
+              - component_type: cpu
+                price: 0.5
+  offeringsPrune: none
+```
+
+Quote each `uuid`: one made of digits alone is otherwise read as a number. To
+start from offerings that exist, run `waldur export_offerings` in a mastermind
+pod and put the entries it writes under `waldur.offerings`. The keys of an
+entry are described in waldur-mastermind's
+[Offering Catalog File](https://docs.waldur.com/latest/admin-guide/mastermind-configuration/offering-catalog/).
+
+`waldur.offeringsPrune` says what happens to an offering the list loaded once
+its entry is gone, or says `state: absent`:
+
+| Value | What happens |
+|-------|--------------|
+| `none` (default) | The load reports it and changes nothing. |
+| `archive` | The offering is archived: it takes no new orders, and its resources keep running and billing. |
+| `delete` | The offering is deleted when no resource ever used it, and archived otherwise. |
+
+- **Emptying the list withdraws nothing.** With no entries the chart mounts no
+  file and `initdb` loads nothing. To withdraw the last offering, leave its
+  entry with `state: absent` and set `offeringsPrune`.
+- **Do not put secrets in an entry.** The list is stored in a ConfigMap, and
+  the loader ignores `secret_options`, so the chart rejects an entry that has
+  them; set them in the portal.
+- **Size.** A ConfigMap holds at most 1 MiB, so leave out screenshots and files
+  (`export_offerings` does, unless it is run with `--include-media`).
+- A bad entry is reported in the `waldur-mastermind-migrate` container's log
+  and the others load; the deployment goes on.
+
+This requires a waldur-mastermind image newer than `8.1.5-rc.13` and
+`waldur.initdbEnabled: true`; an earlier image ignores the file.

@@ -306,10 +306,10 @@ paths:
 | Helm | `matrixChat.homeserver.imageTag` |
 | Docker Compose | `WALDUR_TUWUNEL_IMAGE_TAG` |
 
-Both are `v1.9.4`. Do not set a version we do not ship, and do not let the two
+Both are `v2.1.1`. Do not set a version we do not ship, and do not let the two
 diverge. Waldur's chat drawer is built around details of this version: for
-example, it fetches the dehydrated device's queued events with the `POST`
-Tuwunel serves, not the `GET` matrix-js-sdk sends.
+example, it fetches the dehydrated device's queued events with a
+`POST`, where matrix-js-sdk sends a `GET`.
 
 ### Upgrading
 

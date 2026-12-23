@@ -1,0 +1,43 @@
+suite: re-authentication of identity provider staff
+templates:
+  - templates/config-override.yaml
+
+tests:
+  - it: leaves mastermind's default alone when unset
+    asserts:
+      - notMatchRegex:
+          path: data["override.conf.py"]
+          pattern: REAUTHENTICATION_ENFORCED_FOR_IDP_STAFF
+
+  # Passkeys are off here: the setting does not depend on them.
+  - it: turns the check on
+    set:
+      waldur.reauthenticationEnforcedForIdpStaff: true
+    asserts:
+      - matchRegex:
+          path: data["override.conf.py"]
+          pattern: '(?m)^WALDUR_CORE\[''REAUTHENTICATION_ENFORCED_FOR_IDP_STAFF''\] = True$'
+
+  # false is meaningful, so it must not read as unset.
+  - it: renders an explicit false
+    set:
+      waldur.reauthenticationEnforcedForIdpStaff: false
+    asserts:
+      - matchRegex:
+          path: data["override.conf.py"]
+          pattern: '(?m)^WALDUR_CORE\[''REAUTHENTICATION_ENFORCED_FOR_IDP_STAFF''\] = False$'
+
+  - it: reads a quoted false as false
+    set:
+      waldur.reauthenticationEnforcedForIdpStaff: "false"
+    asserts:
+      - matchRegex:
+          path: data["override.conf.py"]
+          pattern: '(?m)^WALDUR_CORE\[''REAUTHENTICATION_ENFORCED_FOR_IDP_STAFF''\] = False$'
+
+  - it: rejects a value that is not a boolean
+    set:
+      waldur.reauthenticationEnforcedForIdpStaff: "yes"
+    asserts:
+      - failedTemplate:
+          errorPattern: waldur.reauthenticationEnforcedForIdpStaff must be true or false

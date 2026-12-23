@@ -180,6 +180,18 @@
     {{- end }}
     {{- end }}
 
+    {{- /* An explicit false is rendered too, so it holds whatever mastermind's
+    default is. Anything but a boolean is refused: a typo must not leave the
+    check off unnoticed. */}}
+    {{- $enforcedForIdpStaff := .Values.waldur.reauthenticationEnforcedForIdpStaff }}
+    {{- if include "waldur.isSet" $enforcedForIdpStaff }}
+    {{- if not (has (toString $enforcedForIdpStaff) (list "true" "false")) }}
+    {{- fail (printf "waldur.reauthenticationEnforcedForIdpStaff must be true or false, got %q" (toString $enforcedForIdpStaff)) }}
+    {{- end }}
+
+    WALDUR_CORE['REAUTHENTICATION_ENFORCED_FOR_IDP_STAFF'] = {{ toString $enforcedForIdpStaff | title }}
+    {{- end }}
+
     {{ if .Values.waldur.remoteEduteams }}
     WALDUR_AUTH_SOCIAL.update({
         'REMOTE_EDUTEAMS_REFRESH_TOKEN': os.environ.get("REMOTE_EDUTEAMS_REFRESH_TOKEN", '{{ .Values.waldur.remoteEduteams.refreshToken | default "" }}'),

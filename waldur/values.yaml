@@ -457,6 +457,17 @@ waldur:
     # Inert unless a passkey method is present in authMethods above — without
     # one there would be no way to comply.
     enforcedForStaff: false
+  # Whether staff who sign in only through an identity provider must confirm
+  # their identity again before sensitive changes, such as setting another
+  # user's password: true or false. Empty leaves mastermind's default (false).
+  #
+  # They have no password or passkey to confirm with, so with true those
+  # changes are refused for them. With false the changes go through without
+  # confirmation and each is logged; whoever holds such a staff member's
+  # session can then make them too. Staff with a password or a passkey they
+  # can use always confirm, and passkey.enforcedForStaff above takes
+  # precedence over false.
+  reauthenticationEnforcedForIdpStaff: ""
   # Daily anonymous usage report to telemetry.waldur.com (deployment type,
   # user and offering counts, offering types, version, helpdesk backend,
   # installation date).

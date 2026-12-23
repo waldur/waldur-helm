@@ -469,6 +469,33 @@ waldur:
 - As with event retention, restart the worker, beat and API deployments after
   changing only this value.
 
+### Re-authentication of identity provider staff
+
+Users confirm their identity again, with a password or a passkey, before
+sensitive changes such as setting another user's password. Staff who sign in
+only through an identity provider have neither, so by default these changes go
+through for them without confirmation, and each is logged as
+`reauthentication_waived`. To refuse the changes instead:
+
+```yaml
+waldur:
+  reauthenticationEnforcedForIdpStaff: true
+```
+
+- `true` or `false`. Unset keeps the image default, `false`. The chart refuses
+  to render anything else.
+- While it is off, whoever holds such a staff member's session can make these
+  changes too.
+- With it on, keep at least one staff account that has a password it can sign
+  in with, or a passkey: the others cannot set passwords or register a first
+  passkey.
+- With `waldur.passkey.enforcedForStaff` on and a passkey method in
+  `waldur.authMethods`, staff always need a passkey, whatever this value says.
+- It is rendered into `override.conf.py` as
+  `WALDUR_CORE["REAUTHENTICATION_ENFORCED_FOR_IDP_STAFF"]`. It is a deployment
+  setting: staff cannot change it from the UI or through
+  `waldur.settingsOverrides`.
+
 ## High Availability Considerations
 
 1. **API Layer:**

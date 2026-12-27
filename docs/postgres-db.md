@@ -67,6 +67,7 @@ Migrate with a dump and restore:
 kubectl exec -it <old-postgres-pod> -- pg_dump -U waldur waldur | gzip > waldur.sql.gz
 # switch the values over, delete the old PVC, install
 gunzip -c waldur.sql.gz | kubectl exec -i <new-postgres-pod> -- psql -U waldur waldur
+kubectl exec -i <new-postgres-pod> -- psql -U waldur waldur -c 'ANALYZE;'
 ```
 
 `postgresql-ha` has no replacement subchart. It was frozen upstream, and every

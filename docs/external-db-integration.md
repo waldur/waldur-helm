@@ -272,7 +272,7 @@ Then, apply the manifest to the cluster, change `externalDB.{secretName, service
 
 2. **Deploy new operator cluster** (CloudNativePG or updated Zalando)
 
-3. **Restore data** using `pg_restore`
+3. **Restore data** using `pg_restore`, then run `ANALYZE;` in the restored database
 
 4. **Update Waldur configuration** to use new cluster
 

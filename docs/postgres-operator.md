@@ -467,6 +467,8 @@ spec:
   primaryUpdateStrategy: unsupervised  # or supervised for manual control
 ```
 
+Before PostgreSQL 18 an upgrade does not keep the table statistics: run `ANALYZE;` in the database afterwards, or large queries can be very slow.
+
 ### Operator Upgrade
 
 Upgrade the operator:
@@ -586,7 +588,7 @@ To migrate from the Bitnami PostgreSQL chart:
 
 2. **Deploy CloudNativePG cluster** with new name
 
-3. **Restore data** using `pg_restore`
+3. **Restore data** using `pg_restore`, then run `ANALYZE;` in the restored database
 
 4. **Update Waldur configuration** to use new cluster
 
@@ -603,6 +605,10 @@ kubectl exec -it postgresql-primary-0 -- pg_dump -U waldur waldur > waldur_backu
 # Restore to new cluster
 
 kubectl exec -i waldur-postgres-1 -- psql -U waldur waldur < waldur_backup.sql
+
+# Collect the table statistics the restored database lacks
+
+kubectl exec -i waldur-postgres-1 -- psql -U waldur waldur -c 'ANALYZE;'
 ```
 
 ## Performance Tuning
@@ -1133,7 +1139,7 @@ spec:
     version: "17"  # Upgrade to newer version
 ```
 
-**Note:** Major version upgrades may require manual intervention and testing.
+**Note:** Major version upgrades may require manual intervention and testing. Before PostgreSQL 18 an upgrade does not keep the table statistics: run `ANALYZE;` in the database afterwards, or large queries can be very slow.
 
 ### Operator Upgrade
 
@@ -1188,7 +1194,7 @@ kubectl exec -it waldur-postgres-zalando-0 -- psql -U postgres -c "SELECT * FROM
 
 2. **Deploy CloudNativePG cluster**
 
-3. **Restore data** using `pg_restore`
+3. **Restore data** using `pg_restore`, then run `ANALYZE;` in the restored database
 
 4. **Update Waldur configuration**
 

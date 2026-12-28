@@ -1,0 +1,51 @@
+suite: invoice payment interval and issuer country
+templates:
+  - templates/config-override.yaml
+
+tests:
+  - it: leaves mastermind's payment interval alone when unset
+    asserts:
+      - notMatchRegex:
+          path: data["override.conf.py"]
+          pattern: PAYMENT_INTERVAL
+
+  - it: sets the payment interval
+    set:
+      waldur.invoice.paymentInterval: 14
+    asserts:
+      - matchRegex:
+          path: data["override.conf.py"]
+          pattern: "WALDUR_INVOICES\\['PAYMENT_INTERVAL'\\] = 14\\n"
+
+  - it: rejects a payment interval that is not a whole number
+    set:
+      waldur.invoice.paymentInterval: two weeks
+    asserts:
+      - failedTemplate:
+          errorPattern: waldur.invoice.paymentInterval must be a non-negative integer
+
+  - it: leaves the issuer's country to mastermind when unset
+    set:
+      waldur.features: [billing]
+      waldur.invoice.vatCode: FI12345678
+    asserts:
+      - matchRegex:
+          path: data["override.conf.py"]
+          pattern: "'vat_code': 'FI12345678',\\n}\\)"
+
+  - it: sets the issuer's country
+    set:
+      waldur.features: [billing]
+      waldur.invoice.countryCode: FI
+    asserts:
+      - matchRegex:
+          path: data["override.conf.py"]
+          pattern: "\\n    'country_code': 'FI',\\n}\\)"
+
+  - it: rejects a country name
+    set:
+      waldur.features: [billing]
+      waldur.invoice.countryCode: Finland
+    asserts:
+      - failedTemplate:
+          errorPattern: waldur.invoice.countryCode must be a two-letter uppercase country code

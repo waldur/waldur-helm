@@ -23,6 +23,33 @@ tests:
           path: data["marketplace.yaml"]
           pattern: "COUNTRIES:\n  - EE\n  - FI\n  - US\n  - JP"
 
+  - it: should leave the one role restriction to administrators by default
+    asserts:
+      - notMatchRegex:
+          path: data["marketplace.yaml"]
+          pattern: "INVITATION_DISABLE_MULTIPLE_ROLES"
+
+  - it: should turn the one role restriction on with its feature
+    set:
+      waldur.features: [invitation_disable_multiple_roles]
+    asserts:
+      - matchRegex:
+          path: data["marketplace.yaml"]
+          pattern: "(?m)^INVITATION_DISABLE_MULTIPLE_ROLES: true$"
+
+  - it: should let a settings override win over the one role feature
+    set:
+      waldur.features: [invitation_disable_multiple_roles]
+      waldur.settingsOverrides:
+        INVITATION_DISABLE_MULTIPLE_ROLES: false
+    asserts:
+      - matchRegex:
+          path: data["marketplace.yaml"]
+          pattern: "INVITATION_DISABLE_MULTIPLE_ROLES:\\s+false"
+      - notMatchRegex:
+          path: data["marketplace.yaml"]
+          pattern: "INVITATION_DISABLE_MULTIPLE_ROLES: true"
+
   - it: should not render any settings overrides by default
     asserts:
       - notMatchRegex:

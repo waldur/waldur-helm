@@ -398,6 +398,13 @@
         'bank': '{{ .Values.waldur.invoice.bank }}',
         'account': '{{ .Values.waldur.invoice.bankAccount }}',
         'vat_code': '{{ .Values.waldur.invoice.vatCode }}',
+    {{- $issuerCountryCode := .Values.waldur.invoice.countryCode }}
+    {{- if include "waldur.isSet" $issuerCountryCode }}
+    {{- if not (regexMatch "^[A-Z]{2}$" (toString $issuerCountryCode)) }}
+    {{- fail (printf "waldur.invoice.countryCode must be a two-letter uppercase country code such as EE, got %q" (toString $issuerCountryCode)) }}
+    {{- end }}
+        'country_code': '{{ $issuerCountryCode }}',
+    {{- end }}
     })
     {{ end }}
 
@@ -405,9 +412,14 @@
     WALDUR_INVOICES['SEND_CUSTOMER_INVOICES'] = True
     {{ end }}
 
-    {{ if .Values.waldur.paymentInterval }}
-    WALDUR_INVOICES['PAYMENT_INTERVAL'] = {{ .Values.waldur.invoice.paymentInterval }}
-    {{ end }}
+    {{- $paymentInterval := .Values.waldur.invoice.paymentInterval }}
+    {{- if include "waldur.isSet" $paymentInterval }}
+    {{- if not (regexMatch "^[0-9]+$" (toString $paymentInterval)) }}
+    {{- fail (printf "waldur.invoice.paymentInterval must be a non-negative integer, got %q" (toString $paymentInterval)) }}
+    {{- end }}
+
+    WALDUR_INVOICES['PAYMENT_INTERVAL'] = {{ $paymentInterval | int }}
+    {{- end }}
 
     {{- $gracePeriodHours := .Values.waldur.invoice.finalizationGracePeriodHours }}
     {{- if include "waldur.isSet" $gracePeriodHours }}

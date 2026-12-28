@@ -300,10 +300,6 @@
     WALDUR_CORE['INVITATION_CREATE_MISSING_USER'] = True
     {{ end }}
 
-    {{ if has "invitation_disable_multiple_roles" .Values.waldur.features }}
-    WALDUR_CORE['INVITATION_DISABLE_MULTIPLE_ROLES'] = True
-    {{ end }}
-
     {{ if has "invitation_use_webhooks" .Values.waldur.features }}
     WALDUR_CORE["INVITATION_USE_WEBHOOKS"] = True
     WALDUR_CORE["INVITATION_WEBHOOK_URL"] = {{ default "" .Values.waldur.customInvitations.webhookUrl | quote }}
@@ -530,10 +526,6 @@
     LANGUAGE_CODE = {{ .Values.waldur.defaultLanguage | quote }}
     {{ end }}
 
-    {{ if .Values.waldur.homeport.invitationCivilCodeHelpText }}
-    WALDUR_CORE["INVITATION_CIVIL_CODE_HELP_TEXT"] = {{ .Values.waldur.homeport.invitationCivilCodeHelpText | quote }}
-    {{ end }}
-
     {{ if .Values.waldur.sentryDSN }}
     WALDUR_CORE["HOMEPORT_SENTRY_DSN"] = {{ .Values.waldur.sentryDSN | quote }}
     {{ end }}
@@ -568,7 +560,6 @@
     {{- end }}
 
     WALDUR_CORE['INVITATION_LIFETIME'] = timedelta(weeks={{ default 1 .Values.waldur.invitationDuration.individual }})
-    WALDUR_CORE['GROUP_INVITATION_LIFETIME'] = timedelta(weeks={{ default 1 .Values.waldur.invitationDuration.group }})
 
     # Added to handle CORS - see
     # https://github.com/waldur/waldur-homeport?tab=readme-ov-file#backend-configuration

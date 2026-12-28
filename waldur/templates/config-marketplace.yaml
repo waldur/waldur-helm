@@ -15,6 +15,11 @@ data:
     NOTIFY_ABOUT_RESOURCE_CHANGE: False
     {{ end }}
 
+    {{ if and (has "invitation_disable_multiple_roles" .Values.waldur.features) (not (hasKey .Values.waldur.settingsOverrides "INVITATION_DISABLE_MULTIPLE_ROLES")) }}
+    # One role per user in a project or an organization
+    INVITATION_DISABLE_MULTIPLE_ROLES: true
+    {{ end }}
+
     {{ if .Values.waldur.marketplace.countries }}
     # Countries offered in the organization creation dialog.
     # Setting this makes the chart the source of truth: the value is reapplied

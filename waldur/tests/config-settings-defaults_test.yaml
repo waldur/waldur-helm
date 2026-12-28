@@ -43,3 +43,14 @@ tests:
       - notMatchRegex:
           path: data["override.conf.py"]
           pattern: WALDUR_SUPPORT_ENABLED
+
+  - it: does not set the one role restriction where Waldur does not read it
+    set:
+      waldur.features: [invitation_disable_multiple_roles]
+    asserts:
+      - matchRegex:
+          path: data["override.conf.py"]
+          pattern: "WALDUR_CORE\\['INVITATION_LIFETIME'\\]"
+      - notMatchRegex:
+          path: data["override.conf.py"]
+          pattern: "INVITATION_DISABLE_MULTIPLE_ROLES|GROUP_INVITATION_LIFETIME"

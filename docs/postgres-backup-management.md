@@ -134,6 +134,8 @@ As you can see, the backup name contains the date and time when it was created i
   psql -d postgres -c 'DROP DATABASE waldur;'
   createdb waldur
   psql -f backup.sql
+  # Collect the table statistics the restored database lacks
+  psql -c 'ANALYZE;'
   rm backup.sql
 ```
 
@@ -165,5 +167,7 @@ If you want to use a pre-created backup from an external system, copy the backup
     psql -d postgres -c 'DROP DATABASE waldur;'
     createdb waldur
     psql -f /tmp/backup.sql
+    # Collect the table statistics the restored database lacks
+    psql -c 'ANALYZE;'
     rm /tmp/backup.sql
     ```

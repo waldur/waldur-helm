@@ -1,0 +1,206 @@
+suite: UVK Everypay deployment
+templates:
+  - templates/deployment-uvk-everypay.yaml
+
+tests:
+  - it: reads Everypay credentials from the chart-managed secret in both containers
+    set:
+      waldur.uvkEverypay.enabled: true
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: EVERYPAY_USERNAME
+            valueFrom:
+              secretKeyRef:
+                name: waldur-secret
+                key: EVERYPAY_USERNAME
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: EVERYPAY_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: waldur-secret
+                key: EVERYPAY_PASSWORD
+      - contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: EVERYPAY_USERNAME
+            valueFrom:
+              secretKeyRef:
+                name: waldur-secret
+                key: EVERYPAY_USERNAME
+      - contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: EVERYPAY_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: waldur-secret
+                key: EVERYPAY_PASSWORD
+
+  - it: honors uvkEverypay.existingSecret in both containers
+    set:
+      waldur.uvkEverypay.enabled: true
+      waldur.uvkEverypay.existingSecret:
+        name: everypay-credentials
+        everypayUsernameKey: username
+        everypayPasswordKey: password
+        azureClientIDKey: azure-id
+        azureClientSecretKey: azure-secret
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: EVERYPAY_USERNAME
+            valueFrom:
+              secretKeyRef:
+                name: everypay-credentials
+                key: username
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: EVERYPAY_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: everypay-credentials
+                key: password
+      - contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: EVERYPAY_USERNAME
+            valueFrom:
+              secretKeyRef:
+                name: everypay-credentials
+                key: username
+      - contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: EVERYPAY_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: everypay-credentials
+                key: password
+      - notContains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: EVERYPAY_USERNAME
+            valueFrom:
+              secretKeyRef:
+                name: waldur-secret
+                key: EVERYPAY_USERNAME
+          any: true
+
+  - it: reads sidecar MAIL_PASSWORD from the chart-managed secret
+    set:
+      waldur.uvkEverypay.enabled: true
+      waldur.mail.username: "waldur@example.com"
+      waldur.mail.password: "s3cret"
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: MAIL_USERNAME
+            value: "waldur@example.com"
+      - contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: MAIL_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: waldur-secret
+                key: MAIL_PASSWORD
+                optional: true
+
+  - it: honors mail.existingSecret for sidecar SMTP credentials
+    set:
+      waldur.uvkEverypay.enabled: true
+      waldur.mail.existingSecret:
+        name: smtp-credentials
+        userKey: smtp-user
+        passwordKey: smtp-password
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: MAIL_USERNAME
+            valueFrom:
+              secretKeyRef:
+                name: smtp-credentials
+                key: smtp-user
+                optional: true
+      - contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: MAIL_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: smtp-credentials
+                key: smtp-password
+                optional: true
+      - notContains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: MAIL_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: waldur-secret
+                key: MAIL_PASSWORD
+                optional: true
+          any: true
+
+  - it: still honors staffTokenExistingSecret on the sidecar
+    set:
+      waldur.uvkEverypay.enabled: true
+      waldur.staffTokenExistingSecret:
+        name: staff-token
+        key: token
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[1].env
+          content:
+            name: WALDUR_API_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: staff-token
+                key: token
+
+  - it: places nodeSelector, affinity and tolerations on the pod spec
+    set:
+      waldur.uvkEverypay.enabled: true
+      nodeSelector:
+        disktype: ssd
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: disktype
+                    operator: In
+                    values: [ssd]
+      tolerations:
+        - key: dedicated
+          operator: Exists
+    asserts:
+      - equal:
+          path: spec.template.spec.nodeSelector.disktype
+          value: ssd
+      - equal:
+          path: spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[0].matchExpressions[0].key
+          value: disktype
+      - equal:
+          path: spec.template.spec.tolerations[0].key
+          value: dedicated
+      - notExists:
+          path: spec.template.spec.containers[0].nodeSelector
+      - notExists:
+          path: spec.template.spec.containers[0].affinity
+      - notExists:
+          path: spec.template.spec.containers[0].tolerations
+      - notExists:
+          path: spec.template.spec.containers[1].nodeSelector
+      - notExists:
+          path: spec.template.spec.containers[1].affinity
+      - notExists:
+          path: spec.template.spec.containers[1].tolerations

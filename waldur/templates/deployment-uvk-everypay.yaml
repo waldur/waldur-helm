@@ -99,18 +99,6 @@ spec:
           {{ end }}
           - name: AZURE_SCOPE
             value: {{ .Values.waldur.uvkEverypay.azureScope | quote }}
-        {{- with .Values.nodeSelector }}
-        nodeSelector:
-          {{- toYaml . | nindent 8 }}
-        {{- end }}
-        {{- with .Values.affinity }}
-        affinity:
-          {{- toYaml . | nindent 8 }}
-        {{- end }}
-        {{- with .Values.tolerations }}
-        tolerations:
-          {{- toYaml . | nindent 8 }}
-        {{- end }}
       - name: waldur-uvk-everypay-sidecar
         image: {{ .Values.global.imageRegistry }}/opennode/waldur-uvk-everypay-sidecar:{{ .Values.waldur.uvkEverypay.imageTag }}
         imagePullPolicy: {{ .Values.waldur.uvkEverypay.imagePullPolicy | default (include "waldur.imagePullPolicy" (dict "tag" .Values.waldur.uvkEverypay.imageTag "Values" .Values)) }}
@@ -138,6 +126,18 @@ spec:
           {{ end }}
           - name: EVERYPAY_GATEWAY
             value: "{{ .Values.waldur.uvkEverypay.everypayGateway }}"
+          {{ if .Values.waldur.uvkEverypay.existingSecret.name }}
+          - name: EVERYPAY_USERNAME
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Values.waldur.uvkEverypay.existingSecret.name }}
+                key: {{ .Values.waldur.uvkEverypay.existingSecret.everypayUsernameKey }}
+          - name: EVERYPAY_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Values.waldur.uvkEverypay.existingSecret.name }}
+                key: {{ .Values.waldur.uvkEverypay.existingSecret.everypayPasswordKey }}
+          {{ else }}
           - name: EVERYPAY_USERNAME
             valueFrom:
               secretKeyRef:
@@ -148,22 +148,31 @@ spec:
               secretKeyRef:
                 name: waldur-secret
                 key: EVERYPAY_PASSWORD
+          {{ end }}
           - name: MAIL_SERVER
             value: {{ .Values.waldur.mail.host | quote }}
           {{ if .Values.waldur.mail.port }}
           - name: MAIL_PORT
             value: {{ .Values.waldur.mail.port | quote }}
           {{ end }}
-          {{ if .Values.waldur.mail.username }}
+          {{ if .Values.waldur.mail.existingSecret.name }}
+          - name: MAIL_USERNAME
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Values.waldur.mail.existingSecret.name }}
+                key: {{ .Values.waldur.mail.existingSecret.userKey | default "MAIL_USER" }}
+                optional: true
+          {{ else if .Values.waldur.mail.username }}
           - name: MAIL_USERNAME
             value: {{ .Values.waldur.mail.username | quote }}
           {{ end }}
-          {{ if .Values.waldur.mail.password }}
+          {{ if or .Values.waldur.mail.existingSecret.name .Values.waldur.mail.password }}
           - name: MAIL_PASSWORD
             valueFrom:
               secretKeyRef:
-                name: waldur-secret
-                key: MAIL_PASSWORD
+                name: {{ .Values.waldur.mail.existingSecret.name | default "waldur-secret" }}
+                key: {{ .Values.waldur.mail.existingSecret.passwordKey | default "MAIL_PASSWORD" }}
+                optional: true
           {{ end }}
           - name: MAIL_USE_TLS
             value: {{ .Values.waldur.mail.useTLS | quote }}
@@ -173,16 +182,16 @@ spec:
             value: {{ .Values.waldur.mail.from | quote }}
           - name: MAIL_REPLY_TO
             value: {{ .Values.waldur.mail.replyTo | quote }}
-        {{- with .Values.nodeSelector }}
-        nodeSelector:
-          {{- toYaml . | nindent 8 }}
-        {{- end }}
-        {{- with .Values.affinity }}
-        affinity:
-          {{- toYaml . | nindent 8 }}
-        {{- end }}
-        {{- with .Values.tolerations }}
-        tolerations:
-          {{- toYaml . | nindent 8 }}
-        {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
+    {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
 {{ end }}

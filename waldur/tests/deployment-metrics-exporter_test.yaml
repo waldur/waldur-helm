@@ -1,0 +1,37 @@
+suite: metrics exporter deployment
+templates:
+  - templates/deployment-metrics-exporter.yaml
+
+tests:
+  - it: places nodeSelector, affinity and tolerations on the pod spec
+    set:
+      waldur.metricsExporter.enabled: true
+      nodeSelector:
+        disktype: ssd
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: disktype
+                    operator: In
+                    values: [ssd]
+      tolerations:
+        - key: dedicated
+          operator: Exists
+    asserts:
+      - equal:
+          path: spec.template.spec.nodeSelector.disktype
+          value: ssd
+      - equal:
+          path: spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[0].matchExpressions[0].key
+          value: disktype
+      - equal:
+          path: spec.template.spec.tolerations[0].key
+          value: dedicated
+      - notExists:
+          path: spec.template.spec.containers[0].nodeSelector
+      - notExists:
+          path: spec.template.spec.containers[0].affinity
+      - notExists:
+          path: spec.template.spec.containers[0].tolerations

@@ -30,3 +30,21 @@ tests:
           path: spec.strategy.type
           value: Recreate
         template: templates/deployment-beat.yaml
+
+  - it: passes initdbExtraEnvVars to the migrations only
+    set:
+      waldur.initdbExtraEnvVars:
+        - name: SOME_CONFIRMATION
+          value: "true"
+    template: templates/deployment-beat.yaml
+    asserts:
+      - contains:
+          path: spec.template.spec.initContainers[?(@.name == "waldur-mastermind-migrate")].env
+          content:
+            name: SOME_CONFIRMATION
+            value: "true"
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: SOME_CONFIRMATION
+            value: "true"

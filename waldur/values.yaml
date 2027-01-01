@@ -291,6 +291,10 @@ waldur:
   # this value plus 10 minutes, so a rollout is not marked stalled while the
   # wait is still inside its budget.
   initdbWaitTimeout: 2700
+  # Extra environment variables of the container that runs the migrations
+  # (supports `value` and `valueFrom`), such as a confirmation that a release
+  # asks for before it removes data. beat.extraEnvVars does not reach it.
+  initdbExtraEnvVars: []
   initdbImageName: "library/postgres"
   pullPolicy: IfNotPresent
   secretKey: "SecretKeyChangeMe"

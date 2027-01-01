@@ -572,7 +572,14 @@ Available on each of `api`, `worker`, `beat`, `homeport`:
 | `<component>.podAnnotations` | object | Merged onto the pod template metadata |
 | `<component>.podLabels` | object | Merged onto the pod template metadata |
 
-For `beat`, hooks affect only the main beat container — the migration / DB-bootstrap init containers are left untouched.
+For `beat`, hooks affect only the main beat container — the migration / DB-bootstrap init containers are left untouched. Variables for the migrations go into `waldur.initdbExtraEnvVars`, for example to confirm that an upgrade may delete the records of AWS and DigitalOcean machines, which stops otherwise:
+
+```yaml
+waldur:
+  initdbExtraEnvVars:
+    - name: WALDUR_FORGET_AWS_DIGITALOCEAN_RESOURCES
+      value: "true"
+```
 
 Example: scrape the API pod with Prometheus and mount a shared scratch PVC.
 

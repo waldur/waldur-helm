@@ -94,6 +94,9 @@ spec:
              - name: WALDUR_OFFERINGS_PRUNE
                value: {{ .Values.waldur.offeringsPrune | quote }}
              {{- end }}
+             {{- with .Values.waldur.initdbExtraEnvVars }}
+             {{- toYaml . | nindent 13 }}
+             {{- end }}
           volumeMounts:
             - name: api-override
               mountPath: /etc/waldur/override.conf.py
